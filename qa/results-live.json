@@ -1,0 +1,644 @@
+{
+  "url": "https://j41945732-a11y.github.io/party-pick/",
+  "label": "live",
+  "passed": 127,
+  "total": 127,
+  "failed": [],
+  "results": [
+    {
+      "name": "version.json build",
+      "ok": true,
+      "extra": "200 2026-12-20a"
+    },
+    {
+      "name": "robots.txt",
+      "ok": true,
+      "extra": "200"
+    },
+    {
+      "name": "sitemap.xml",
+      "ok": true,
+      "extra": "200"
+    },
+    {
+      "name": "og-image.png 200",
+      "ok": true,
+      "extra": "200"
+    },
+    {
+      "name": "HTTP 200",
+      "ok": true,
+      "extra": "200"
+    },
+    {
+      "name": "title",
+      "ok": true,
+      "extra": "PARTY PICK — 사다리타기·돌림판 룰렛·제비뽑기·팀 나누기 무료 뽑기 도구"
+    },
+    {
+      "name": "build tag",
+      "ok": true,
+      "extra": "2026-12-20a"
+    },
+    {
+      "name": "meta description",
+      "ok": true,
+      "extra": "164"
+    },
+    {
+      "name": "meta keywords",
+      "ok": true,
+      "extra": ""
+    },
+    {
+      "name": "canonical",
+      "ok": true,
+      "extra": "https://j41945732-a11y.github.io/party-pick/"
+    },
+    {
+      "name": "OG tags",
+      "ok": true,
+      "extra": ""
+    },
+    {
+      "name": "twitter card",
+      "ok": true,
+      "extra": "summary_large_image"
+    },
+    {
+      "name": "JSON-LD WebApplication",
+      "ok": true,
+      "extra": ""
+    },
+    {
+      "name": "hub link",
+      "ok": true,
+      "extra": "https://j41945732-a11y.github.io/"
+    },
+    {
+      "name": "AD SLOT bottom",
+      "ok": true,
+      "extra": "AD SLOT 광고 · 제휴"
+    },
+    {
+      "name": "no horizontal overflow (ladder)",
+      "ok": true,
+      "extra": "390/390"
+    },
+    {
+      "name": "update bar hidden (same build)",
+      "ok": true,
+      "extra": ""
+    },
+    {
+      "name": "ladder default 4 players",
+      "ok": true,
+      "extra": "['민수', '지영', '도윤', '서연']"
+    },
+    {
+      "name": "ladder count label",
+      "ok": true,
+      "extra": "4명"
+    },
+    {
+      "name": "ladder canvas painted",
+      "ok": true,
+      "extra": "34432"
+    },
+    {
+      "name": "ladder rungs valid (9 rows, no adjacent)",
+      "ok": true,
+      "extra": "[[1], [1], [2], [2], [0], [1], [0, 2], [2], [1]]"
+    },
+    {
+      "name": "ladder name edit saved",
+      "ok": true,
+      "extra": ""
+    },
+    {
+      "name": "ladder preset coffee",
+      "ok": true,
+      "extra": "['커피', '통과', '통과', '통과']"
+    },
+    {
+      "name": "ladder preset chip active",
+      "ok": true,
+      "extra": ""
+    },
+    {
+      "name": "ladder preset prize",
+      "ok": true,
+      "extra": "['당첨', '당첨', '꽝', '꽝']"
+    },
+    {
+      "name": "ladder count 8",
+      "ok": true,
+      "extra": "8명"
+    },
+    {
+      "name": "ladder canvas repainted at 8",
+      "ok": true,
+      "extra": ""
+    },
+    {
+      "name": "ladder count back to 4",
+      "ok": true,
+      "extra": "4명"
+    },
+    {
+      "name": "ladder shuffle new rungs",
+      "ok": true,
+      "extra": ""
+    },
+    {
+      "name": "ladder shuffle clears results",
+      "ok": true,
+      "extra": ""
+    },
+    {
+      "name": "shuffle audio",
+      "ok": true,
+      "extra": ""
+    },
+    {
+      "name": "ladder trace animating",
+      "ok": true,
+      "extra": ""
+    },
+    {
+      "name": "ladder trace complete (4/4)",
+      "ok": true,
+      "extra": "[True, True, True, True]"
+    },
+    {
+      "name": "ladder results bijection",
+      "ok": true,
+      "extra": "['꽝', '꽝', '당첨', '당첨']"
+    },
+    {
+      "name": "ladder result rows rendered",
+      "ok": true,
+      "extra": ""
+    },
+    {
+      "name": "ladder result texts match",
+      "ok": true,
+      "extra": ""
+    },
+    {
+      "name": "ladder trace audio (step+fanfare)",
+      "ok": true,
+      "extra": "['step', 'step', 'step', 'step', 'fanfare']"
+    },
+    {
+      "name": "ladder run button relabel",
+      "ok": true,
+      "extra": "🔁 다시 추적"
+    },
+    {
+      "name": "ladder show all",
+      "ok": true,
+      "extra": "True"
+    },
+    {
+      "name": "ladder show all rows",
+      "ok": true,
+      "extra": ""
+    },
+    {
+      "name": "ladder copy clipboard",
+      "ok": true,
+      "extra": "🪜 사다리타기 결과 | 민수 → 꽝 | 지영 → 꽝 | 도윤 → 당첨 | 서연 → 당첨"
+    },
+    {
+      "name": "ladder copy toast",
+      "ok": true,
+      "extra": "📋 사다리 결과를 복사했어요!"
+    },
+    {
+      "name": "theme sunset",
+      "ok": true,
+      "extra": ""
+    },
+    {
+      "name": "sunset canvas repainted",
+      "ok": true,
+      "extra": ""
+    },
+    {
+      "name": "theme night",
+      "ok": true,
+      "extra": ""
+    },
+    {
+      "name": "night canvas repainted",
+      "ok": true,
+      "extra": ""
+    },
+    {
+      "name": "theme back to day",
+      "ok": true,
+      "extra": ""
+    },
+    {
+      "name": "no overflow after ladder",
+      "ok": true,
+      "extra": ""
+    },
+    {
+      "name": "roulette panel visible",
+      "ok": true,
+      "extra": ""
+    },
+    {
+      "name": "roulette default lunch preset (8)",
+      "ok": true,
+      "extra": "['김치찌개', '제육볶음', '짜장면', '돈까스', '국밥', '초밥', '분식', '샐러드']"
+    },
+    {
+      "name": "wheel canvas painted",
+      "ok": true,
+      "extra": "313556"
+    },
+    {
+      "name": "no overflow (roulette)",
+      "ok": true,
+      "extra": ""
+    },
+    {
+      "name": "roulette penalty preset",
+      "ok": true,
+      "extra": "['노래 한 곡', '음료수 쏘기', '안마 10분', '설거지 담당', '건배사', '분위기 메이커']"
+    },
+    {
+      "name": "roulette order preset",
+      "ok": true,
+      "extra": "['1번', '2번', '3번', '4번', '5번', '6번']"
+    },
+    {
+      "name": "roulette back to lunch",
+      "ok": true,
+      "extra": ""
+    },
+    {
+      "name": "wheel item edit",
+      "ok": true,
+      "extra": "김밥"
+    },
+    {
+      "name": "wheel add item",
+      "ok": true,
+      "extra": ""
+    },
+    {
+      "name": "wheel delete item",
+      "ok": true,
+      "extra": ""
+    },
+    {
+      "name": "restore button visible",
+      "ok": true,
+      "extra": ""
+    },
+    {
+      "name": "lunch preset resets excluded",
+      "ok": true,
+      "extra": ""
+    },
+    {
+      "name": "exclude toggle default off",
+      "ok": true,
+      "extra": ""
+    },
+    {
+      "name": "wheel spinning started",
+      "ok": true,
+      "extra": ""
+    },
+    {
+      "name": "winner modal shown",
+      "ok": true,
+      "extra": ""
+    },
+    {
+      "name": "winner in items",
+      "ok": true,
+      "extra": "제육볶음"
+    },
+    {
+      "name": "wheel audio ticks+fanfare",
+      "ok": true,
+      "extra": "ticks=61 fanfare=True"
+    },
+    {
+      "name": "history after spin 1",
+      "ok": true,
+      "extra": ""
+    },
+    {
+      "name": "modal closed",
+      "ok": true,
+      "extra": ""
+    },
+    {
+      "name": "close w/o toggle keeps items",
+      "ok": true,
+      "extra": ""
+    },
+    {
+      "name": "exclude removes winner",
+      "ok": true,
+      "extra": "김치찌개 / left=7"
+    },
+    {
+      "name": "exclude auto re-spin",
+      "ok": true,
+      "extra": ""
+    },
+    {
+      "name": "re-spin winner avoids excluded",
+      "ok": true,
+      "extra": "국밥"
+    },
+    {
+      "name": "history grows to 3",
+      "ok": true,
+      "extra": "3"
+    },
+    {
+      "name": "restore excluded -> 8 items",
+      "ok": true,
+      "extra": "8"
+    },
+    {
+      "name": "exclude toggle on",
+      "ok": true,
+      "extra": ""
+    },
+    {
+      "name": "spinAgain excludes when toggle on",
+      "ok": true,
+      "extra": "초밥 left=7"
+    },
+    {
+      "name": "spinAgain auto re-spin",
+      "ok": true,
+      "extra": ""
+    },
+    {
+      "name": "close with toggle on also excludes",
+      "ok": true,
+      "extra": "6"
+    },
+    {
+      "name": "restore all -> 8 items",
+      "ok": true,
+      "extra": ""
+    },
+    {
+      "name": "roulette reset for later (8 items)",
+      "ok": true,
+      "extra": ""
+    },
+    {
+      "name": "draw panel visible",
+      "ok": true,
+      "extra": ""
+    },
+    {
+      "name": "draw default 6 cards 2 wins",
+      "ok": true,
+      "extra": "[0, 1, 1, 0, 0, 0]"
+    },
+    {
+      "name": "draw status initial",
+      "ok": true,
+      "extra": "총 6장 · 당첨 2개 · 꽝 4개"
+    },
+    {
+      "name": "no overflow (draw)",
+      "ok": true,
+      "extra": ""
+    },
+    {
+      "name": "draw total 7",
+      "ok": true,
+      "extra": "7장"
+    },
+    {
+      "name": "draw wins 3",
+      "ok": true,
+      "extra": "[0, 0, 0, 1, 1, 1]"
+    },
+    {
+      "name": "draw wins back to 2",
+      "ok": true,
+      "extra": ""
+    },
+    {
+      "name": "card 0 flipped",
+      "ok": true,
+      "extra": "[0]"
+    },
+    {
+      "name": "card 0 disabled after flip",
+      "ok": true,
+      "extra": ""
+    },
+    {
+      "name": "flip audio",
+      "ok": true,
+      "extra": ""
+    },
+    {
+      "name": "status updated after flip",
+      "ok": true,
+      "extra": "남은 카드 5장 · 남은 당첨 1개"
+    },
+    {
+      "name": "all 6 cards flipped",
+      "ok": true,
+      "extra": ""
+    },
+    {
+      "name": "draw win count 2",
+      "ok": true,
+      "extra": "win=2 lose=4"
+    },
+    {
+      "name": "draw win count matches deck",
+      "ok": true,
+      "extra": ""
+    },
+    {
+      "name": "draw all flipped status",
+      "ok": true,
+      "extra": "모두 뒤집었어요! 🎉 당첨 2개를 찾았어요"
+    },
+    {
+      "name": "draw audio 6 flips + 2 fanfares",
+      "ok": true,
+      "extra": "flip=6 fanfare=2"
+    },
+    {
+      "name": "draw copy clipboard",
+      "ok": true,
+      "extra": "🎴 제비뽑기 결과 (당첨 2 / 전체 6장) | 1번: 당첨 🎉 | 2번: 당첨 🎉 | 3번: 꽝 | 4번: 꽝 | 5번: 꽝 | 6번: 꽝"
+    },
+    {
+      "name": "draw reset",
+      "ok": true,
+      "extra": ""
+    },
+    {
+      "name": "draw reset audio shuffle",
+      "ok": true,
+      "extra": ""
+    },
+    {
+      "name": "teams panel visible",
+      "ok": true,
+      "extra": ""
+    },
+    {
+      "name": "teams default text",
+      "ok": true,
+      "extra": "8명"
+    },
+    {
+      "name": "no overflow (teams)",
+      "ok": true,
+      "extra": ""
+    },
+    {
+      "name": "teams parse newline/comma (7)",
+      "ok": true,
+      "extra": "7명"
+    },
+    {
+      "name": "teams 3 cards [3,2,2]",
+      "ok": true,
+      "extra": "[3, 2, 2]"
+    },
+    {
+      "name": "teams all 7 names once",
+      "ok": true,
+      "extra": "['지영', '서연', '하준', '지우', '도윤', '민수', '수아']"
+    },
+    {
+      "name": "teams text format",
+      "ok": true,
+      "extra": "🎲 팀 나누기 결과 (7명 · 3팀) |  | [A팀 · 3명] | - 지영 | - 서연 | - 하준 |  | [B팀 · 2명] | - 지우 | - 도윤 |  | [C팀 · 2명] | - 민수 | - 수아"
+    },
+    {
+      "name": "teams audio (shuffle+fanfare)",
+      "ok": true,
+      "extra": "['shuffle', 'fanfare']"
+    },
+    {
+      "name": "teams copy clipboard equals text",
+      "ok": true,
+      "extra": "🎲 팀 나누기 결과 (7명 · 3팀) |  | [A팀 · 3명] | - 지영 | - 서연 | - 하준 |  | [B팀 · 2명] | - 지우 | - 도윤 |  | [C팀 · 2명] | - 민수 | - 수아"
+    },
+    {
+      "name": "teams 4 selected clears result",
+      "ok": true,
+      "extra": ""
+    },
+    {
+      "name": "teams 4 cards [2,2,2,1]",
+      "ok": true,
+      "extra": "[2, 2, 2, 1]"
+    },
+    {
+      "name": "teams invalid single name toast",
+      "ok": true,
+      "extra": "이름을 2명 이상 입력해 주세요"
+    },
+    {
+      "name": "teams sample 8 -> 3 teams [3,3,2]",
+      "ok": true,
+      "extra": "[3, 3, 2]"
+    },
+    {
+      "name": "teams final text 8/3",
+      "ok": true,
+      "extra": "🎲 팀 나누기 결과 (8명 · 3팀)"
+    },
+    {
+      "name": "mute on",
+      "ok": true,
+      "extra": "🔇 효과음 꺼짐"
+    },
+    {
+      "name": "muted -> no audio events",
+      "ok": true,
+      "extra": "[]"
+    },
+    {
+      "name": "mute off",
+      "ok": true,
+      "extra": "🔊 효과음 켜짐"
+    },
+    {
+      "name": "unmute plays click",
+      "ok": true,
+      "extra": ""
+    },
+    {
+      "name": "persist theme sunset",
+      "ok": true,
+      "extra": ""
+    },
+    {
+      "name": "persist muted",
+      "ok": true,
+      "extra": ""
+    },
+    {
+      "name": "persist ladder names/results",
+      "ok": true,
+      "extra": "['민수', '지영', '도윤', '서연']"
+    },
+    {
+      "name": "persist ladder traced results",
+      "ok": true,
+      "extra": ""
+    },
+    {
+      "name": "persist teams result/text",
+      "ok": true,
+      "extra": ""
+    },
+    {
+      "name": "persist stall (draw deck kept)",
+      "ok": true,
+      "extra": ""
+    },
+    {
+      "name": "localStorage key present",
+      "ok": true,
+      "extra": ""
+    },
+    {
+      "name": "reload canvas painted",
+      "ok": true,
+      "extra": ""
+    },
+    {
+      "name": "console errors == 0",
+      "ok": true,
+      "extra": "[]"
+    },
+    {
+      "name": "page errors == 0",
+      "ok": true,
+      "extra": "[]"
+    },
+    {
+      "name": "request failures == 0",
+      "ok": true,
+      "extra": "[]"
+    }
+  ]
+}

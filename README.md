@@ -78,6 +78,6 @@ LD_LIBRARY_PATH=/workspace/qa-one-line-budget/debs/root/usr/lib/x86_64-linux-gnu
 | 실행 | 결과 | 결과 파일 |
 |---|---|---|
 | 로컬 (`http://127.0.0.1:<port>/`) | **127/127 PASSED** | `qa/results-local.json` |
-| 라이브 (`https://j41945732-a11y.github.io/party-pick/`) | _라이브 검증 후 갱신_ | `qa/results-live.json` |
+| 라이브 (`https://j41945732-a11y.github.io/party-pick/`) | **127/127 PASSED** | `qa/results-live.json` |
 
 스크린샷: `shots/ladder.png`(라이브), `shots/roulette.png`(라이브), 그 외 `shots/local-*.png`, `shots/live-*.png`.

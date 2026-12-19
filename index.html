@@ -1,0 +1,1930 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="day">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#efeaff">
+<meta name="description" content="회식·모임·점심 메뉴 결정을 1초에 끝내는 무료 뽑기 도구 4종 — 사다리타기(2~8명, 경로 추적 애니메이션), 돌림판 룰렛(감속 물리·당첨자 제외 재추첨), 제비뽑기(카드 뒤집기), 랜덤 팀 나누기(2~4팀·결과 복사). 설치 없이 브라우저에서 바로, 명단과 설정은 내 기기에만 저장됩니다.">
+<meta name="keywords" content="사다리타기, 사다리 게임, 사다리타기 사이트, 온라인 사다리, 돌림판, 룰렛, 룰렛 돌리기, 돌림판 룰렛, 점심 메뉴 룰렛, 벌칙 룰렛, 제비뽑기, 온라인 제비뽑기, 뽑기 게임, 팀 나누기, 팀 짜기, 랜덤 팀, 모임 게임, 회식 게임, 순서 정하기, PARTY PICK, 파티픽">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="PARTY PICK">
+<title>PARTY PICK — 사다리타기·돌림판 룰렛·제비뽑기·팀 나누기 무료 뽑기 도구</title>
+<link rel="canonical" href="https://j41945732-a11y.github.io/party-pick/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="GSEOG LAB">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="PARTY PICK — 사다리타기·룰렛·제비뽑기·팀 나누기 4종 뽑기 도구">
+<meta property="og:description" content="사다리타기, 돌림판 룰렛, 제비뽑기, 랜덤 팀 나누기까지 — 모임·회식·점심 결정을 1초에 끝내는 무료 뽑기 4종. 효과음과 낮·노을·밤 테마, 결과 복사까지.">
+<meta property="og:url" content="https://j41945732-a11y.github.io/party-pick/">
+<meta property="og:image" content="https://j41945732-a11y.github.io/party-pick/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="PARTY PICK — 사다리타기·룰렛·제비뽑기·팀 나누기">
+<meta name="twitter:description" content="모임·회식·점심 결정을 1초에 끝내는 무료 뽑기 도구 4종. 브라우저에서 바로 실행, 명단은 내 기기에만 저장.">
+<meta name="twitter:image" content="https://j41945732-a11y.github.io/party-pick/og-image.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%237c3aed'/%3E%3Cpath d='M20 18h24v8H20zM20 30h24v8H20zM20 42h24v8H20z' fill='%23fff' opacity='.92'/%3E%3Ccircle cx='26' cy='22' r='3.2' fill='%237c3aed'/%3E%3Ccircle cx='38' cy='34' r='3.2' fill='%237c3aed'/%3E%3Ccircle cx='30' cy='46' r='3.2' fill='%237c3aed'/%3E%3C/svg%3E">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"PARTY PICK","alternateName":"사다리타기·돌림판 룰렛·제비뽑기·팀 나누기","url":"https://j41945732-a11y.github.io/party-pick/","description":"사다리타기, 돌림판 룰렛, 제비뽑기, 랜덤 팀 나누기 4종 무료 뽑기 도구. 모임·회식·점심 메뉴·순서·벌칙 정하기를 브라우저에서 바로.","applicationCategory":"UtilityApplication","operatingSystem":"Any","inLanguage":"ko","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"publisher":{"@type":"Organization","name":"GSEOG LAB"}}
+</script>
+<style>
+/* ============================================================
+   PARTY PICK — tokens & 3 themes (day / sunset / night)
+   ============================================================ */
+:root, html[data-theme="day"]{
+  --bg:#f4f1ff;
+  --bg-grad:radial-gradient(120% 55% at 50% 0%, #e3d9ff 0%, #f1edff 46%, #f8f6ff 100%);
+  --card:#ffffff;
+  --card-2:#f8f6ff;
+  --text:#1e1b33;
+  --text-2:#3b3654;
+  --muted:#67627f;
+  --line:#e4def5;
+  --brand:#7c3aed;
+  --brand-2:#5b21b6;
+  --brand-soft:#ede9fe;
+  --on-brand:#ffffff;
+  --accent:#f43f5e;
+  --on-accent:#ffffff;
+  --accent-soft:#ffe4e8;
+  --ok:#059669;
+  --ok-soft:#d1fae5;
+  --warn:#b45309;
+  --warn-soft:#fef3c7;
+  --danger:#dc2626;
+  --shadow:0 6px 20px rgba(40,20,90,.08);
+  --hero-grad:linear-gradient(135deg,#7c3aed 0%,#c026d3 58%,#f43f5e 125%);
+  --hero-text:#ffffff;
+  --hero-muted:rgba(255,255,255,.84);
+  --hero-chip:rgba(255,255,255,.17);
+  --ladder-line:#cfc6ee;
+  --wheel-rim:#ffffff;
+  --tab-bg:#ffffff;
+}
+html[data-theme="sunset"]{
+  --bg:#fff3ea;
+  --bg-grad:radial-gradient(120% 60% at 50% 0%, #ffd3b0 0%, #ffe6d6 46%, #fff4ec 100%);
+  --card:#fffaf5;
+  --card-2:#fff1e5;
+  --text:#3b1d12;
+  --text-2:#5b3324;
+  --muted:#8a5f4c;
+  --line:#f3d7c5;
+  --brand:#d6542e;
+  --brand-2:#b8411f;
+  --brand-soft:#ffe0cf;
+  --on-brand:#ffffff;
+  --accent:#c23b52;
+  --on-accent:#ffffff;
+  --accent-soft:#ffd9de;
+  --ok:#0f7a53;
+  --ok-soft:#d9f5e6;
+  --warn:#9a4a07;
+  --warn-soft:#fde2b3;
+  --danger:#c02626;
+  --shadow:0 8px 22px rgba(120,50,20,.12);
+  --hero-grad:linear-gradient(135deg,#e2603a 0%,#d04a5c 60%,#8e3a8f 130%);
+  --hero-text:#ffffff;
+  --hero-muted:rgba(255,255,255,.85);
+  --hero-chip:rgba(255,255,255,.18);
+  --ladder-line:#e8c3aa;
+  --wheel-rim:#fff8f1;
+  --tab-bg:#fffaf5;
+}
+html[data-theme="night"]{
+  --bg:#0b0f1e;
+  --bg-grad:radial-gradient(120% 60% at 50% 0%, #241a4d 0%, #131730 50%, #0b0f1e 100%);
+  --card:#151a30;
+  --card-2:#1b2140;
+  --text:#eef0ff;
+  --text-2:#c6cbea;
+  --muted:#9096bd;
+  --line:#2a3158;
+  --brand:#a78bfa;
+  --brand-2:#c4b5fd;
+  --brand-soft:#2b2352;
+  --on-brand:#1a1040;
+  --accent:#fb7185;
+  --on-accent:#3b0a18;
+  --accent-soft:#3c1a26;
+  --ok:#34d399;
+  --ok-soft:#0f3b2d;
+  --warn:#fbbf24;
+  --warn-soft:#3a2f10;
+  --danger:#f87171;
+  --shadow:0 8px 24px rgba(0,0,0,.4);
+  --hero-grad:linear-gradient(135deg,#4c1d95 0%,#7e22ce 55%,#be185d 125%);
+  --hero-text:#f5f3ff;
+  --hero-muted:rgba(245,243,255,.8);
+  --hero-chip:rgba(255,255,255,.13);
+  --ladder-line:#3a4270;
+  --wheel-rim:#e9e6ff;
+  --tab-bg:#151a30;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+[hidden]{display:none !important}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Noto Sans CJK KR","Malgun Gothic","Segoe UI",sans-serif;
+  background:var(--bg);background-image:var(--bg-grad);background-attachment:fixed;
+  color:var(--text);line-height:1.45;-webkit-font-smoothing:antialiased;
+  min-height:100vh;word-break:keep-all;
+}
+body.modal-open{overflow:hidden}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;padding:0}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+.app{max-width:520px;margin:0 auto;padding:14px 14px 30px}
+
+/* ---------- hero ---------- */
+.hero{background:var(--hero-grad);color:var(--hero-text);border-radius:22px;padding:15px 16px 13px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-34px;top:-40px;width:136px;height:136px;border-radius:50%;background:rgba(255,255,255,.12);pointer-events:none}
+.hero::before{content:"";position:absolute;left:-28px;bottom:-52px;width:118px;height:118px;border-radius:50%;background:rgba(255,255,255,.09);pointer-events:none}
+.hero-row{display:flex;align-items:center;gap:10px;position:relative;z-index:1}
+.brand-ico{width:42px;height:42px;border-radius:14px;background:var(--hero-chip);display:flex;align-items:center;justify-content:center;font-size:22px;flex:none}
+.brand-name{margin:0;font-size:21px;font-weight:900;letter-spacing:.4px;line-height:1.12}
+.brand-sub{margin:3px 0 0;font-size:12px;color:var(--hero-muted);font-weight:600;line-height:1.35}
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px;position:relative;z-index:1}
+.theme-seg{display:inline-flex;background:var(--hero-chip);border-radius:999px;padding:3px;gap:2px}
+.theme-btn{border:0;background:transparent;color:var(--hero-text);font-size:12px;font-weight:800;padding:7px 10px;border-radius:999px;opacity:.85;white-space:nowrap;transition:background .15s ease,color .15s ease}
+.theme-btn.is-active{background:#ffffff;color:#1e1b33;opacity:1}
+.sound-btn{border:0;background:var(--hero-chip);color:var(--hero-text);font-size:12px;font-weight:800;padding:8px 12px;border-radius:999px;white-space:nowrap}
+.sound-btn.is-muted{opacity:.72}
+
+/* ---------- tabs ---------- */
+.tabs{position:sticky;top:6px;z-index:40;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:var(--tab-bg);border:1px solid var(--line);border-radius:18px;padding:5px;margin:12px 0 10px;box-shadow:var(--shadow)}
+.tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border-radius:13px;padding:8px 2px 7px;font-size:12px;font-weight:800;color:var(--muted);line-height:1.15;min-height:54px;transition:background .15s ease,color .15s ease}
+.tab-ico{font-size:19px;line-height:1.1}
+.tab.is-active{background:var(--brand);color:var(--on-brand);box-shadow:0 4px 10px rgba(0,0,0,.12)}
+
+/* ---------- card ---------- */
+.panel{animation:panelIn .22s ease}
+@keyframes panelIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px 14px 16px;box-shadow:var(--shadow)}
+.card-head{display:flex;flex-direction:column;gap:2px;margin-bottom:10px}
+.card-head h2{margin:0;font-size:18px;font-weight:900;letter-spacing:-.2px}
+.hint,.muted{color:var(--muted)}
+.hint{font-size:12.5px;font-weight:600;line-height:1.4}
+.field-label{font-size:13.5px;font-weight:800;color:var(--text-2)}
+.row-between{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.mt8{margin-top:8px}
+.mt10{margin-top:10px}
+.mt12{margin-top:12px}
+
+/* ---------- chips ---------- */
+.preset-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chip{border:1px solid var(--line);background:var(--card-2);color:var(--text-2);border-radius:999px;padding:8px 12px;font-size:12.5px;font-weight:800;white-space:nowrap;transition:background .12s ease,border-color .12s ease,color .12s ease}
+.chip.is-active{background:var(--brand-soft);border-color:var(--brand);color:var(--brand-2)}
+
+/* ---------- buttons ---------- */
+.btn{border:0;border-radius:14px;padding:12px 14px;font-weight:800;font-size:14.5px;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:46px;transition:transform .08s ease,filter .15s ease;white-space:nowrap}
+.btn:active{transform:scale(.97)}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.btn-primary{background:var(--brand);color:var(--on-brand);box-shadow:0 6px 16px rgba(80,40,180,.22)}
+.btn-accent{background:var(--accent);color:var(--on-accent);box-shadow:0 6px 16px rgba(200,40,70,.2)}
+.btn-ghost{background:var(--card-2);color:var(--text-2);border:1px solid var(--line)}
+.btn-big{width:100%;font-size:16px;min-height:52px;margin-top:10px}
+.btn-sm{min-height:38px;padding:8px 12px;font-size:13px}
+.btn-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.text-btn{border:0;background:none;color:var(--brand-2);font-size:12.5px;font-weight:800;text-decoration:underline;padding:4px 0;white-space:nowrap}
+.link-btn{background:rgba(255,255,255,.24);border-radius:999px;padding:4px 10px;color:inherit;font-weight:800;font-size:12.5px}
+
+/* ---------- ladder ---------- */
+.stepper{display:inline-flex;align-items:center;gap:8px;background:var(--card-2);border:1px solid var(--line);border-radius:999px;padding:4px}
+.step-btn{width:34px;height:34px;border-radius:50%;border:0;background:var(--card);color:var(--brand-2);font-size:19px;font-weight:800;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 3px rgba(0,0,0,.1);line-height:1}
+.step-btn:disabled{opacity:.35;cursor:not-allowed}
+.step-val{min-width:54px;text-align:center;font-weight:800;font-size:14.5px}
+.pair-list{display:grid;gap:6px;margin-top:10px}
+.pair-head{display:grid;grid-template-columns:10px 1fr 16px 1fr;align-items:center;gap:6px;font-size:11.5px;font-weight:800;color:var(--muted);padding:0 2px}
+.pair-row{display:grid;grid-template-columns:10px 1fr 16px 1fr;align-items:center;gap:6px}
+.pair-dot{width:10px;height:10px;border-radius:50%}
+.pair-row input{width:100%;min-width:0;padding:10px 9px;border-radius:11px;border:1px solid var(--line);background:var(--card-2);font-size:14px;font-weight:700;outline:none}
+.pair-row input:focus{border-color:var(--brand);box-shadow:0 0 0 3px var(--brand-soft)}
+.pair-arrow{text-align:center;color:var(--muted);font-weight:800;font-size:12px}
+.canvas-wrap{width:100%;display:flex;justify-content:center;margin-top:10px;background:var(--card-2);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+#ladderCanvas{display:block;touch-action:manipulation}
+.result-list{margin-top:12px;background:var(--card-2);border:1px solid var(--line);border-radius:16px;padding:10px 12px}
+.result-head{font-weight:800;font-size:13.5px;margin-bottom:6px;color:var(--text-2)}
+.result-row{display:flex;align-items:center;gap:8px;padding:7px 0;border-top:1px dashed var(--line);font-size:14px}
+.result-head + .result-row{border-top:0}
+.result-row.is-pending{color:var(--muted)}
+.result-dot{width:9px;height:9px;border-radius:50%;flex:none}
+.result-name{font-weight:800;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:104px}
+.result-arrow{color:var(--muted);flex:none}
+.result-val{margin-left:auto;font-weight:800;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:13px;max-width:152px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* ---------- roulette ---------- */
+.wheel-stage{position:relative;display:flex;justify-content:center;align-items:center;margin:12px auto 4px;width:100%}
+#wheelCanvas{display:block;border-radius:50%;filter:drop-shadow(0 10px 22px rgba(0,0,0,.18));cursor:pointer}
+.wheel-pointer{position:absolute;top:-2px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:11px solid transparent;border-right:11px solid transparent;border-top:20px solid var(--brand);filter:drop-shadow(0 2px 3px rgba(0,0,0,.35));z-index:2;pointer-events:none}
+.is-spinning .item-editor,.is-spinning .preset-chips{pointer-events:none;opacity:.55}
+.toggle{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:800;color:var(--text-2);cursor:pointer}
+.toggle input{width:18px;height:18px;accent-color:var(--brand);margin:0}
+.wheel-items{display:grid;gap:6px;margin-top:8px;max-height:236px;overflow:auto;padding-right:2px}
+.wi-row{display:grid;grid-template-columns:12px 1fr 34px;gap:8px;align-items:center}
+.wi-swatch{width:12px;height:12px;border-radius:4px}
+.wi-row input{min-width:0;width:100%;padding:9px 10px;border-radius:11px;border:1px solid var(--line);background:var(--card-2);font-size:14px;font-weight:700;outline:none}
+.wi-row input:focus{border-color:var(--brand);box-shadow:0 0 0 3px var(--brand-soft)}
+.wi-del{width:34px;height:34px;border-radius:10px;border:1px solid var(--line);background:var(--card-2);color:var(--muted);font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.wi-del:disabled{opacity:.3;cursor:not-allowed}
+.history{margin-top:12px;background:var(--card-2);border:1px solid var(--line);border-radius:14px;padding:9px 11px}
+.history-title{font-size:12px;font-weight:800;color:var(--muted)}
+.history-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.h-chip{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 10px;font-weight:800;color:var(--text-2);font-size:12.5px}
+
+/* ---------- draw ---------- */
+.draw-status{margin-top:10px;text-align:center;font-size:13px;font-weight:800;color:var(--brand-2);background:var(--brand-soft);border-radius:12px;padding:9px 10px}
+.draw-grid{display:grid;gap:9px;margin-top:12px}
+.draw-card{perspective:800px;background:none;border:0;padding:0;aspect-ratio:3/4;width:100%;display:block}
+.draw-card:disabled{opacity:1;cursor:default}
+.dc-inner{display:block;position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .55s cubic-bezier(.2,.75,.25,1)}
+.draw-card.is-flipped .dc-inner{transform:rotateY(180deg)}
+.dc-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;overflow:hidden}
+.dc-back{background:linear-gradient(140deg,#7c3aed 0%,#c026d3 62%,#f43f5e 130%);background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.08) 0 8px,transparent 8px 16px),linear-gradient(140deg,#7c3aed 0%,#c026d3 62%,#f43f5e 130%);color:#fff;border:2px solid rgba(255,255,255,.35);box-shadow:0 6px 14px rgba(60,20,120,.22)}
+.dc-q{font-size:32px;font-weight:900;line-height:1;text-shadow:0 2px 6px rgba(0,0,0,.2)}
+.dc-num{font-size:11px;font-weight:800;opacity:.82}
+.dc-front{transform:rotateY(180deg);border-radius:14px;border:2px solid transparent}
+.dc-win{background:linear-gradient(140deg,#fde68a 0%,#fbbf24 60%,#f59e0b 100%);color:#3b1f00;border-color:#fff3c4;box-shadow:0 6px 16px rgba(200,130,0,.3)}
+.dc-lose{background:var(--card-2);color:var(--muted);border:2px dashed var(--line)}
+.dc-ico{font-size:26px;line-height:1}
+.dc-label{font-size:14px;font-weight:900;letter-spacing:.3px}
+
+/* ---------- teams ---------- */
+textarea#teamNames{width:100%;border-radius:14px;border:1px solid var(--line);background:var(--card-2);padding:11px 12px;font-size:14.5px;font-weight:700;line-height:1.55;resize:vertical;min-height:106px;outline:none;margin-top:6px;display:block}
+textarea#teamNames:focus{border-color:var(--brand);box-shadow:0 0 0 3px var(--brand-soft)}
+.seg{display:inline-flex;background:var(--card-2);border:1px solid var(--line);border-radius:999px;padding:3px;gap:2px}
+.seg-btn{border:0;background:transparent;padding:8px 14px;border-radius:999px;font-weight:800;font-size:13px;color:var(--muted);white-space:nowrap}
+.seg-btn.is-active{background:var(--brand);color:var(--on-brand)}
+.team-result{margin-top:12px}
+.team-result-grid{display:grid;gap:10px}
+.team-card{border-radius:16px;padding:11px 12px;border:1px solid var(--line);border-left:6px solid var(--brand);background:var(--card-2)}
+.team-head{display:flex;justify-content:space-between;align-items:center;font-weight:900;font-size:15px}
+.team-size{font-size:12px;font-weight:800;color:var(--muted);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:2px 9px}
+.team-members{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.member{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 11px;font-weight:800;font-size:13.5px}
+
+/* ---------- modal ---------- */
+.modal-backdrop{position:fixed;inset:0;background:rgba(16,10,42,.58);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:20px;z-index:100;animation:fadeIn .18s ease}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.modal{width:100%;max-width:340px;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:22px 18px 18px;text-align:center;box-shadow:0 22px 54px rgba(0,0,0,.4);animation:popIn .3s cubic-bezier(.2,1.25,.4,1)}
+@keyframes popIn{from{opacity:0;transform:scale(.82)}to{opacity:1;transform:scale(1)}}
+.modal-emoji{font-size:46px;line-height:1;animation:wiggle .8s ease-in-out infinite alternate}
+@keyframes wiggle{from{transform:rotate(-8deg) scale(1)}to{transform:rotate(8deg) scale(1.08)}}
+.modal h3{margin:8px 0 2px;font-size:15px;font-weight:800;color:var(--muted);letter-spacing:.4px}
+.winner-name{font-size:27px;font-weight:900;margin:4px 0 4px;color:var(--text);word-break:keep-all;line-height:1.25}
+.modal-sub{margin:0;font-size:12.5px;color:var(--muted);font-weight:600}
+.modal-actions{display:grid;gap:8px;margin-top:16px}
+
+/* ---------- footer / misc ---------- */
+.foot{margin-top:16px;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
+.hub-link{font-size:12.5px;font-weight:700;color:var(--brand-2);text-decoration:none;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 14px}
+.ad-slot{width:100%;display:flex;align-items:center;justify-content:center;gap:6px;min-height:54px;border:1px dashed var(--line);border-radius:12px;background:var(--card);color:var(--muted);font-size:11.5px}
+.ad-tag{font-weight:900;letter-spacing:.5px;background:var(--card-2);border:1px solid var(--line);border-radius:6px;padding:2px 6px}
+.foot-note{font-size:11.5px;color:var(--muted);margin:0;line-height:1.5}
+.build{font-size:11px;color:var(--muted);margin:0;letter-spacing:.2px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,24px);opacity:0;pointer-events:none;background:#1e1b33;color:#fff;padding:11px 16px;border-radius:999px;font-size:13.5px;font-weight:800;box-shadow:0 10px 24px rgba(0,0,0,.35);transition:opacity .22s ease,transform .22s ease;z-index:300;max-width:88vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.update-bar{position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:150;background:var(--brand);color:var(--on-brand);padding:8px 10px 8px 14px;border-radius:999px;font-size:13px;font-weight:800;box-shadow:var(--shadow);display:flex;gap:8px;align-items:center;white-space:nowrap}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="hero">
+    <div class="hero-row">
+      <span class="brand-ico" aria-hidden="true">🎉</span>
+      <div>
+        <h1 class="brand-name">PARTY PICK</h1>
+        <p class="brand-sub">모임·회식·점심 결정을 1초에 끝내는 뽑기 4종</p>
+      </div>
+    </div>
+    <div class="toolbar">
+      <div class="theme-seg" role="group" aria-label="테마 선택">
+        <button class="theme-btn is-active" type="button" data-theme-btn="day" aria-pressed="true">☀️ 낮</button>
+        <button class="theme-btn" type="button" data-theme-btn="sunset" aria-pressed="false">🌇 노을</button>
+        <button class="theme-btn" type="button" data-theme-btn="night" aria-pressed="false">🌙 밤</button>
+      </div>
+      <button id="soundBtn" class="sound-btn" type="button" aria-pressed="true">🔊 효과음 켜짐</button>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="뽑기 도구 선택">
+    <button class="tab is-active" type="button" id="tab-ladder" data-tab="ladder" role="tab" aria-selected="true" aria-controls="panel-ladder"><span class="tab-ico" aria-hidden="true">🪜</span><span>사다리</span></button>
+    <button class="tab" type="button" id="tab-roulette" data-tab="roulette" role="tab" aria-selected="false" aria-controls="panel-roulette"><span class="tab-ico" aria-hidden="true">🎡</span><span>룰렛</span></button>
+    <button class="tab" type="button" id="tab-draw" data-tab="draw" role="tab" aria-selected="false" aria-controls="panel-draw"><span class="tab-ico" aria-hidden="true">🎴</span><span>제비뽑기</span></button>
+    <button class="tab" type="button" id="tab-teams" data-tab="teams" role="tab" aria-selected="false" aria-controls="panel-teams"><span class="tab-ico" aria-hidden="true">👥</span><span>팀 나누기</span></button>
+  </nav>
+
+  <!-- ================= LADDER ================= -->
+  <section class="panel" id="panel-ladder" role="tabpanel" aria-labelledby="tab-ladder">
+    <div class="card">
+      <div class="card-head">
+        <h2>🪜 사다리타기</h2>
+        <span class="hint">2~8명 · 참가자 이름과 결과를 적고 사다리를 타요. 가로줄은 매번 무작위로 새로 그려져요.</span>
+      </div>
+      <div class="row-between">
+        <span class="field-label">참가 인원</span>
+        <div class="stepper">
+          <button id="ladCountMinus" class="step-btn" type="button" aria-label="인원 줄이기">−</button>
+          <span id="ladCountVal" class="step-val">4명</span>
+          <button id="ladCountPlus" class="step-btn" type="button" aria-label="인원 늘리기">+</button>
+        </div>
+      </div>
+      <div class="preset-chips" id="ladderPresets" role="group" aria-label="결과 프리셋">
+        <button class="chip is-active" type="button" data-lad-preset="prize">🎁 당첨/꽝</button>
+        <button class="chip" type="button" data-lad-preset="coffee">☕ 커피/통과</button>
+        <button class="chip" type="button" data-lad-preset="order">🔢 순서 1~N</button>
+        <button class="chip" type="button" data-lad-preset="penalty">😈 벌칙/면제</button>
+      </div>
+      <div class="pair-list" id="ladderInputs"></div>
+      <div class="btn-row">
+        <button id="ladderShuffle" class="btn btn-primary" type="button">🪜 사다리 새로 뽑기</button>
+        <button id="ladderRun" class="btn btn-accent" type="button">▶ 경로 추적</button>
+      </div>
+      <div class="canvas-wrap">
+        <canvas id="ladderCanvas" width="332" height="400" aria-label="사다리타기 판"></canvas>
+      </div>
+      <div class="btn-row">
+        <button id="ladderShowAll" class="btn btn-ghost" type="button">👀 전체 결과 보기</button>
+        <button id="ladderCopy" class="btn btn-ghost" type="button">📋 결과 복사</button>
+      </div>
+      <div id="ladderResults" class="result-list" hidden></div>
+    </div>
+  </section>
+
+  <!-- ================= ROULETTE ================= -->
+  <section class="panel" id="panel-roulette" role="tabpanel" aria-labelledby="tab-roulette" hidden>
+    <div class="card">
+      <div class="card-head">
+        <h2>🎡 돌림판 룰렛</h2>
+        <span class="hint">항목을 정하고 돌려요 · 회전 감속 물리 + 틱틱 효과음 + 당첨 팡파레</span>
+      </div>
+      <div class="preset-chips" id="roulettePresets" role="group" aria-label="룰렛 프리셋">
+        <button class="chip is-active" type="button" data-roulette-preset="lunch">🍱 점심메뉴</button>
+        <button class="chip" type="button" data-roulette-preset="penalty">😈 벌칙</button>
+        <button class="chip" type="button" data-roulette-preset="order">🔢 순서</button>
+      </div>
+      <div class="wheel-stage">
+        <canvas id="wheelCanvas" width="324" height="324" aria-label="돌림판 룰렛 판"></canvas>
+        <div class="wheel-pointer" aria-hidden="true"></div>
+      </div>
+      <button id="spinBtn" class="btn btn-primary btn-big" type="button">🎡 돌림판 돌리기!</button>
+      <div class="row-between mt10">
+        <label class="toggle"><input type="checkbox" id="excludeToggle"><span>당첨 항목 자동 제외</span></label>
+        <button id="restoreExcluded" class="text-btn" type="button" hidden>↩️ 제외 항목 되돌리기</button>
+      </div>
+      <div id="wheelNote" class="muted mt8" style="font-size:12px;font-weight:700" hidden></div>
+      <div class="item-editor mt12">
+        <div class="row-between">
+          <span class="field-label">항목 편집 <span class="muted" id="wheelCount" style="font-weight:700">8개</span></span>
+          <button id="addWheelItem" class="btn btn-ghost btn-sm" type="button">＋ 항목 추가</button>
+        </div>
+        <div id="wheelItems" class="wheel-items"></div>
+      </div>
+      <div id="rouletteHistory" class="history" hidden></div>
+    </div>
+  </section>
+
+  <!-- ================= DRAW ================= -->
+  <section class="panel" id="panel-draw" role="tabpanel" aria-labelledby="tab-draw" hidden>
+    <div class="card">
+      <div class="card-head">
+        <h2>🎴 제비뽑기</h2>
+        <span class="hint">전체 카드 수와 당첨 개수를 정하고, 카드를 한 장씩 눌러 뒤집어요.</span>
+      </div>
+      <div class="cfg-row row-between">
+        <span class="field-label">전체 카드</span>
+        <div class="stepper">
+          <button id="drawTotalMinus" class="step-btn" type="button" aria-label="전체 카드 줄이기">−</button>
+          <span id="drawTotalVal" class="step-val">6장</span>
+          <button id="drawTotalPlus" class="step-btn" type="button" aria-label="전체 카드 늘리기">+</button>
+        </div>
+      </div>
+      <div class="cfg-row row-between mt8">
+        <span class="field-label">당첨 카드</span>
+        <div class="stepper">
+          <button id="drawWinsMinus" class="step-btn" type="button" aria-label="당첨 카드 줄이기">−</button>
+          <span id="drawWinsVal" class="step-val">2개</span>
+          <button id="drawWinsPlus" class="step-btn" type="button" aria-label="당첨 카드 늘리기">+</button>
+        </div>
+      </div>
+      <div id="drawStatus" class="draw-status">총 6장 · 당첨 2개 · 꽝 4개</div>
+      <div id="drawGrid" class="draw-grid" aria-label="제비뽑기 카드"></div>
+      <div class="btn-row">
+        <button id="drawReset" class="btn btn-primary" type="button">🔄 새로 섞기</button>
+        <button id="drawCopy" class="btn btn-ghost" type="button">📋 결과 복사</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TEAMS ================= -->
+  <section class="panel" id="panel-teams" role="tabpanel" aria-labelledby="tab-teams" hidden>
+    <div class="card">
+      <div class="card-head">
+        <h2>👥 랜덤 팀 나누기</h2>
+        <span class="hint">이름을 줄바꿈·쉼표로 구분해 붙여넣고 팀 수를 고르면 공정하게 무작위로 나눠요.</span>
+      </div>
+      <div class="row-between">
+        <label class="field-label" for="teamNames">참가자 이름 <span class="muted" id="teamCountLabel" style="font-weight:700">8명</span></label>
+        <button id="teamSample" class="text-btn" type="button">예시 채우기</button>
+      </div>
+      <textarea id="teamNames" rows="5" placeholder="민수, 지영, 도윤&#10;서연, 하준, 지우" spellcheck="false"></textarea>
+      <div class="row-between mt10">
+        <span class="field-label">팀 수</span>
+        <div class="seg" id="teamCountSeg" role="group" aria-label="팀 수">
+          <button class="seg-btn" type="button" data-teams="2" aria-pressed="false">2팀</button>
+          <button class="seg-btn is-active" type="button" data-teams="3" aria-pressed="true">3팀</button>
+          <button class="seg-btn" type="button" data-teams="4" aria-pressed="false">4팀</button>
+        </div>
+      </div>
+      <div class="btn-row">
+        <button id="teamShuffle" class="btn btn-primary" type="button">🎲 팀 나누기</button>
+        <button id="teamCopy" class="btn btn-ghost" type="button">📋 결과 복사</button>
+      </div>
+      <div id="teamResult" class="team-result" hidden></div>
+      <p class="muted mt10" style="font-size:11.5px;margin-bottom:0;font-weight:600">무작위 셔플 후 팀 크기는 최대 1명 차이 · 결과는 한 번에 복사해 단체 채팅방에 붙여넣을 수 있어요</p>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <a class="hub-link" href="https://j41945732-a11y.github.io/">← 전체 앱·게임 허브</a>
+    <aside class="ad-slot" data-ad-slot="bottom" aria-label="광고·제휴 자리">
+      <span class="ad-tag">AD SLOT</span><span class="ad-copy">광고 · 제휴</span>
+    </aside>
+    <p class="foot-note">PARTY PICK — 사다리타기 · 돌림판 룰렛 · 제비뽑기 · 랜덤 팀 나누기. 입력한 명단과 설정은 이 브라우저(localStorage)에만 저장됩니다.</p>
+    <p class="build">PARTY PICK v1.0.0 · build <span id="buildTag">2026-12-20a</span></p>
+  </footer>
+</div>
+
+<!-- winner modal -->
+<div class="modal-backdrop" id="winnerModal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="winnerTitle">
+    <div class="modal-emoji" aria-hidden="true">🎉</div>
+    <h3 id="winnerTitle">당첨!</h3>
+    <div class="winner-name" id="winnerName">-</div>
+    <p class="modal-sub" id="winnerSub">룰렛이 고른 항목이에요!</p>
+    <div class="modal-actions">
+      <button id="modalSpinAgain" class="btn btn-primary" type="button">🔄 또 돌리기</button>
+      <button id="modalExcludeSpin" class="btn btn-accent" type="button">🎯 당첨자 제외하고 다시</button>
+      <button id="modalClose" class="btn btn-ghost" type="button">닫기</button>
+    </div>
+  </div>
+</div>
+
+<div id="updateBar" class="update-bar" hidden>새 버전이 있어요 <button id="reloadBtn" class="link-btn" type="button">새로고침</button></div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+  var BUILD = "2026-12-20a";
+  var VERSION = "1.0.0";
+  var STORE_KEY = "partypick:v1";
+  var LADDER_LEVELS = 9;
+  var MIN_LADDER = 2, MAX_LADDER = 8;
+  var MIN_WHEEL = 2, MAX_WHEEL = 12;
+  var MIN_CARDS = 2, MAX_CARDS = 12;
+  var PALETTE = ["#ef4444","#3b82f6","#10b981","#f59e0b","#8b5cf6","#ec4899","#06b6d4","#84cc16"];
+  var WHEEL_COLORS = ["#ef4444","#f97316","#eab308","#22c55e","#14b8a6","#3b82f6","#6366f1","#a855f7","#ec4899","#f43f5e","#0ea5e9","#84cc16"];
+  var TEAM_COLORS = ["#ef4444","#3b82f6","#10b981","#a855f7"];
+  var TEAM_NAMES = ["A팀","B팀","C팀","D팀"];
+  var NAME_POOL = ["민수","지영","도윤","서연","하준","지우","수아","현우","시우","나은"];
+  var WHEEL_PRESETS = {
+    lunch: { label: "점심메뉴", items: ["김치찌개","제육볶음","짜장면","돈까스","국밥","초밥","분식","샐러드"] },
+    penalty: { label: "벌칙", items: ["노래 한 곡","음료수 쏘기","안마 10분","설거지 담당","건배사","분위기 메이커"] },
+    order: { label: "순서", items: ["1번","2번","3번","4번","5번","6번"] }
+  };
+  var SAMPLE_TEAM_NAMES = "민수, 지영, 도윤, 서연, 하준, 지우, 수아, 현우";
+
+  function $(id){ return document.getElementById(id); }
+  function esc(s){
+    return String(s == null ? "" : s)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  }
+  function truncate(s, n){
+    s = String(s == null ? "" : s);
+    if (s.length <= n) return s;
+    return s.slice(0, Math.max(1, n - 1)) + "…";
+  }
+  function hexA(hex, a){
+    hex = String(hex).replace("#", "");
+    if (hex.length === 3) hex = hex[0]+hex[0]+hex[1]+hex[1]+hex[2]+hex[2];
+    var r = parseInt(hex.slice(0,2),16), g = parseInt(hex.slice(2,4),16), b = parseInt(hex.slice(4,6),16);
+    return "rgba(" + r + "," + g + "," + b + "," + a + ")";
+  }
+  function textOn(hex){
+    hex = String(hex).replace("#", "");
+    if (hex.length === 3) hex = hex[0]+hex[0]+hex[1]+hex[1]+hex[2]+hex[2];
+    var r = parseInt(hex.slice(0,2),16), g = parseInt(hex.slice(2,4),16), b = parseInt(hex.slice(4,6),16);
+    var lum = (0.299*r + 0.587*g + 0.114*b) / 255;
+    return lum > 0.62 ? "#1f1633" : "#ffffff";
+  }
+
+  /* ---------- randomness (crypto, unbiased) ---------- */
+  function randCrypto(){
+    if (window.crypto && window.crypto.getRandomValues) {
+      var a = new Uint32Array(1);
+      window.crypto.getRandomValues(a);
+      return a[0] / 4294967296;
+    }
+    return Math.random();
+  }
+  function randInt(n){ return Math.floor(randCrypto() * n); }
+  function shuffleArr(arr){
+    var a = arr.slice();
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = randInt(i + 1);
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+
+  /* ---------- sound (WebAudio synth, no external files) ---------- */
+  var Sound = (function(){
+    var ctx = null, events = [], muted = false;
+    function record(name){ events.push(name); if (events.length > 400) events.shift(); }
+    function ac(){
+      if (muted) return null;
+      try {
+        var AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return null;
+        if (!ctx) ctx = new AC();
+        if (ctx.state === "suspended") { try { ctx.resume(); } catch(e){} }
+        return ctx;
+      } catch(e){ return null; }
+    }
+    function tone(freq, dur, type, gain, when, slideTo){
+      var c = ac(); if (!c) return;
+      try {
+        var t0 = c.currentTime + (when || 0);
+        var o = c.createOscillator(), g = c.createGain();
+        o.type = type || "sine";
+        o.frequency.setValueAtTime(freq, t0);
+        if (slideTo) o.frequency.exponentialRampToValueAtTime(Math.max(40, slideTo), t0 + dur);
+        g.gain.setValueAtTime(0.0001, t0);
+        g.gain.exponentialRampToValueAtTime(gain || 0.07, t0 + 0.008);
+        g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+        o.connect(g); g.connect(c.destination);
+        o.start(t0); o.stop(t0 + dur + 0.03);
+      } catch(e){}
+    }
+    return {
+      setMuted: function(m){
+        muted = !!m;
+        if (ctx) { try { if (muted) ctx.suspend(); else ctx.resume(); } catch(e){} }
+      },
+      isMuted: function(){ return muted; },
+      events: function(){ return events.slice(); },
+      clearEvents: function(){ events = []; },
+      tick: function(omega){
+        if (muted) return; record("tick");
+        var f = 900 + Math.min(420, Math.abs(omega || 0) * 26);
+        tone(f, 0.035, "square", 0.04, 0, f * 0.72);
+      },
+      flip: function(){ if (muted) return; record("flip"); tone(470, 0.09, "triangle", 0.07, 0, 860); },
+      shuffle: function(){
+        if (muted) return; record("shuffle");
+        tone(420, 0.05, "square", 0.04, 0, 620);
+        tone(520, 0.05, "square", 0.04, 0.06, 760);
+        tone(640, 0.06, "square", 0.04, 0.12, 900);
+      },
+      pop: function(){ if (muted) return; record("pop"); tone(700, 0.07, "sine", 0.055, 0, 1060); },
+      click: function(){ if (muted) return; record("click"); tone(560, 0.03, "sine", 0.032); },
+      step: function(){ if (muted) return; record("step"); tone(660, 0.045, "sine", 0.045, 0, 880); },
+      fanfare: function(){
+        if (muted) return; record("fanfare");
+        var notes = [523.25, 659.25, 783.99, 1046.5];
+        for (var i = 0; i < notes.length; i++) tone(notes[i], 0.22, "triangle", 0.08, i * 0.09);
+        tone(1046.5, 0.45, "sine", 0.055, 0.36);
+        tone(1318.5, 0.45, "sine", 0.045, 0.36);
+      }
+    };
+  })();
+
+  /* ---------- toast / clipboard ---------- */
+  var toastTimer = 0;
+  function showToast(msg){
+    var el = $("toast");
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ el.classList.remove("show"); }, 2400);
+  }
+  function fallbackCopy(text){
+    try {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed"; ta.style.top = "-1000px"; ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.focus(); ta.select();
+      var ok = false;
+      try { ok = document.execCommand("copy"); } catch(e){ ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    } catch(e){ return false; }
+  }
+  function copyText(text){
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        return navigator.clipboard.writeText(text).then(function(){ return true; }, function(){ return fallbackCopy(text); });
+      }
+    } catch(e){}
+    return Promise.resolve(fallbackCopy(text));
+  }
+
+  /* ============================================================
+     STATE
+     ============================================================ */
+  function genRungs(n, levels){
+    var rows = [];
+    for (var l = 0; l < levels; l++) {
+      var row = [], i = 0;
+      while (i < n - 1) {
+        if (randCrypto() < 0.34) { row.push(i); i += 2; }
+        else { i += 1; }
+      }
+      if (!row.length) row.push(randInt(n - 1));
+      rows.push(row);
+    }
+    return rows;
+  }
+  function ladderPresetResults(key, n){
+    var out = [], i;
+    for (i = 0; i < n; i++) out.push("결과 " + (i + 1));
+    if (key === "prize") {
+      var w = Math.max(1, Math.floor(n / 2));
+      for (i = 0; i < n; i++) out[i] = i < w ? "당첨" : "꽝";
+    } else if (key === "coffee") {
+      var c = Math.max(1, Math.floor(n / 3));
+      for (i = 0; i < n; i++) out[i] = i < c ? "커피" : "통과";
+    } else if (key === "order") {
+      for (i = 0; i < n; i++) out[i] = (i + 1) + "번";
+    } else if (key === "penalty") {
+      var p = Math.max(1, Math.floor(n / 3));
+      for (i = 0; i < n; i++) out[i] = i < p ? "벌칙" : "면제";
+    }
+    return out;
+  }
+  function genDeck(total, wins){
+    var d = [];
+    for (var i = 0; i < total; i++) d.push(i < wins ? 1 : 0);
+    return shuffleArr(d);
+  }
+  function isValidRungs(rungs, n){
+    if (!Array.isArray(rungs) || rungs.length !== LADDER_LEVELS) return false;
+    for (var l = 0; l < rungs.length; l++) {
+      var row = rungs[l];
+      if (!Array.isArray(row)) return false;
+      for (var k = 0; k < row.length; k++) {
+        var c = row[k];
+        if (!Number.isInteger(c) || c < 0 || c > n - 2) return false;
+        if (k > 0 && !(c > row[k - 1] + 1)) return false;
+      }
+    }
+    return true;
+  }
+  function defaultState(){
+    var names = NAME_POOL.slice(0, 4);
+    return {
+      tab: "ladder",
+      theme: "day",
+      muted: false,
+      ladder: {
+        names: names.slice(),
+        results: ladderPresetResults("prize", 4),
+        preset: "prize",
+        rungs: genRungs(4, LADDER_LEVELS),
+        traced: [false, false, false, false],
+        showAll: false,
+        started: false
+      },
+      roulette: {
+        preset: "lunch",
+        items: WHEEL_PRESETS.lunch.items.slice(),
+        excluded: [],
+        history: [],
+        exclude: false
+      },
+      draw: { total: 6, wins: 2, deck: genDeck(6, 2), flipped: [] },
+      teams: { namesText: SAMPLE_TEAM_NAMES, teamCount: 3, result: null }
+    };
+  }
+  function loadState(){
+    var d = defaultState();
+    try {
+      var raw = localStorage.getItem(STORE_KEY);
+      if (!raw) return d;
+      var s = JSON.parse(raw);
+      if (!s || typeof s !== "object") return d;
+      if (["day", "sunset", "night"].indexOf(s.theme) >= 0) d.theme = s.theme;
+      if (typeof s.muted === "boolean") d.muted = s.muted;
+      if (["ladder", "roulette", "draw", "teams"].indexOf(s.tab) >= 0) d.tab = s.tab;
+
+      if (s.ladder && typeof s.ladder === "object") {
+        var L = s.ladder;
+        if (Array.isArray(L.names) && Array.isArray(L.results) &&
+            L.names.length >= MIN_LADDER && L.names.length <= MAX_LADDER &&
+            L.names.length === L.results.length) {
+          var n = L.names.length;
+          d.ladder.names = L.names.map(function(x){ return String(x).slice(0, 12); });
+          d.ladder.results = L.results.map(function(x){ return String(x).slice(0, 12); });
+          d.ladder.preset = typeof L.preset === "string" ? L.preset : "prize";
+          if (isValidRungs(L.rungs, n)) {
+            d.ladder.rungs = L.rungs.map(function(r){ return r.slice(); });
+            d.ladder.traced = (Array.isArray(L.traced) && L.traced.length === n && L.traced.every(Boolean)) ? L.traced.map(Boolean) : new Array(n).fill(false);
+            d.ladder.showAll = !!(L.showAll && d.ladder.traced.every(Boolean));
+            d.ladder.started = !!L.started || d.ladder.traced.some(Boolean);
+          } else {
+            d.ladder.rungs = genRungs(n, LADDER_LEVELS);
+            d.ladder.traced = new Array(n).fill(false);
+            d.ladder.showAll = false;
+            d.ladder.started = false;
+          }
+        }
+      }
+      if (s.roulette && typeof s.roulette === "object") {
+        var R = s.roulette;
+        if (Array.isArray(R.items) && R.items.length >= 1 && R.items.length <= MAX_WHEEL) {
+          d.roulette.items = R.items.map(function(x){ return String(x).slice(0, 14); });
+          d.roulette.preset = typeof R.preset === "string" ? R.preset : "custom";
+          d.roulette.excluded = Array.isArray(R.excluded) ? R.excluded.filter(function(e){ return e && typeof e.item === "string"; }).map(function(e){ return { item: String(e.item).slice(0,14), idx: Math.max(0, parseInt(e.idx, 10) || 0) }; }) : [];
+          d.roulette.history = Array.isArray(R.history) ? R.history.slice(0, 10).map(String) : [];
+          d.roulette.exclude = !!R.exclude;
+        }
+      }
+      if (s.draw && typeof s.draw === "object") {
+        var D = s.draw;
+        var total = parseInt(D.total, 10), wins = parseInt(D.wins, 10);
+        if (total >= MIN_CARDS && total <= MAX_CARDS && wins >= 0 && wins <= total) {
+          if (Array.isArray(D.deck) && D.deck.length === total && D.deck.filter(function(x){ return x ? 1 : 0; }).length === wins) {
+            d.draw.total = total;
+            d.draw.wins = wins;
+            d.draw.deck = D.deck.map(function(x){ return x ? 1 : 0; });
+            d.draw.flipped = Array.isArray(D.flipped) ? D.flipped.filter(function(i, k, a){ return Number.isInteger(i) && i >= 0 && i < total && a.indexOf(i) === k; }) : [];
+          } else {
+            d.draw.total = total; d.draw.wins = wins;
+            d.draw.deck = genDeck(total, wins); d.draw.flipped = [];
+          }
+        }
+      }
+      if (s.teams && typeof s.teams === "object") {
+        var T = s.teams;
+        if (typeof T.namesText === "string") d.teams.namesText = T.namesText.slice(0, 4000);
+        if ([2, 3, 4].indexOf(parseInt(T.teamCount, 10)) >= 0) d.teams.teamCount = parseInt(T.teamCount, 10);
+        if (T.result && Array.isArray(T.result.teams) && T.result.teams.length === d.teams.teamCount &&
+            T.result.teams.every(function(tm){ return Array.isArray(tm) && tm.length > 0; })) {
+          d.teams.result = { teams: T.result.teams.map(function(tm){ return tm.map(String); }) };
+        }
+      }
+    } catch(e){ return d; }
+    return d;
+  }
+  var state = null;
+  function save(){
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch(e){}
+  }
+
+  /* ============================================================
+     THEME / SOUND / TABS
+     ============================================================ */
+  function applyTheme(name){
+    if (["day", "sunset", "night"].indexOf(name) < 0) name = "day";
+    state.theme = name;
+    document.documentElement.setAttribute("data-theme", name);
+    var btns = document.querySelectorAll("[data-theme-btn]");
+    for (var i = 0; i < btns.length; i++) {
+      var on = btns[i].getAttribute("data-theme-btn") === name;
+      btns[i].classList.toggle("is-active", on);
+      btns[i].setAttribute("aria-pressed", on ? "true" : "false");
+    }
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute("content", name === "night" ? "#0b0f1e" : name === "sunset" ? "#ffe3cf" : "#efeaff");
+    save();
+    ladderDraw();
+    wheelDraw();
+  }
+  function updateSoundBtn(){
+    var b = $("soundBtn");
+    b.classList.toggle("is-muted", state.muted);
+    b.setAttribute("aria-pressed", state.muted ? "false" : "true");
+    b.textContent = state.muted ? "🔇 효과음 꺼짐" : "🔊 효과음 켜짐";
+  }
+  function applyMute(m){
+    state.muted = !!m;
+    Sound.setMuted(state.muted);
+    updateSoundBtn();
+    save();
+  }
+  var TABS = ["ladder", "roulette", "draw", "teams"];
+  function switchTab(tab, silent){
+    if (TABS.indexOf(tab) < 0) return;
+    state.tab = tab;
+    var tabs = document.querySelectorAll(".tab");
+    for (var i = 0; i < tabs.length; i++) {
+      var on = tabs[i].getAttribute("data-tab") === tab;
+      tabs[i].classList.toggle("is-active", on);
+      tabs[i].setAttribute("aria-selected", on ? "true" : "false");
+    }
+    for (var j = 0; j < TABS.length; j++) {
+      $("panel-" + TABS[j]).hidden = TABS[j] !== tab;
+    }
+    save();
+    if (!silent) Sound.click();
+    requestAnimationFrame(function(){
+      if (tab === "ladder") ladderDraw();
+      if (tab === "roulette") wheelDraw();
+    });
+  }
+
+  /* ============================================================
+     LADDER
+     ============================================================ */
+  var ladAnim = { active: false, idx: -1, start: 0, dur: 560, frac: 0, raf: 0 };
+
+  function ladderPaths(){
+    var rungs = state.ladder.rungs, n = state.ladder.names.length;
+    var paths = [];
+    for (var c0 = 0; c0 < n; c0++) {
+      var col = c0, pts = [{ c: col, r: 0 }];
+      for (var l = 0; l < rungs.length; l++) {
+        pts.push({ c: col, r: l + 1 });
+        if (rungs[l].indexOf(col) >= 0) { col += 1; pts.push({ c: col, r: l + 1 }); }
+        else if (col > 0 && rungs[l].indexOf(col - 1) >= 0) { col -= 1; pts.push({ c: col, r: l + 1 }); }
+      }
+      pts.push({ c: col, r: rungs.length + 1 });
+      paths.push({ start: c0, end: col, pts: pts });
+    }
+    return paths;
+  }
+  function ladderFinalRows(){
+    var paths = ladderPaths();
+    return paths.map(function(p, i){
+      return {
+        from: state.ladder.names[i] || ("참가자 " + (i + 1)),
+        to: state.ladder.results[p.end] == null ? "" : state.ladder.results[p.end],
+        end: p.end
+      };
+    });
+  }
+  function ladderText(){
+    var rows = ladderFinalRows();
+    var lines = ["🪜 사다리타기 결과"];
+    for (var i = 0; i < rows.length; i++) lines.push(rows[i].from + " → " + rows[i].to);
+    return lines.join("\n");
+  }
+  function ladderGeom(){
+    var cv = $("ladderCanvas");
+    var wrap = cv.parentElement;
+    var W = Math.floor(wrap.clientWidth || 0);
+    if (W > 480) W = 480;
+    var H = 400;
+    var n = state.ladder.names.length;
+    var padX = n >= 7 ? 22 : 26;
+    var y0 = 56, yb = H - 54;
+    var xs = [];
+    for (var i = 0; i < n; i++) xs.push(padX + i * (W - 2 * padX) / (n - 1));
+    return { cv: cv, W: W, H: H, xs: xs, y0: y0, yb: yb, n: n };
+  }
+  function ladderRowY(g, r){
+    var L = state.ladder.rungs.length;
+    if (r <= 0) return g.y0;
+    if (r > L) return g.yb;
+    return g.y0 + ((r - 0.5) / L) * (g.yb - g.y0);
+  }
+  function ladderPx(g, path){
+    var out = [];
+    for (var i = 0; i < path.pts.length; i++) {
+      out.push({ x: g.xs[path.pts[i].c], y: ladderRowY(g, path.pts[i].r) });
+    }
+    return out;
+  }
+  function drawRoundRect(ctx, x, y, w, h, r){
+    r = Math.min(r, w / 2, h / 2);
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+  function drawPolyline(ctx, pts, color, width, glow){
+    if (!pts || pts.length < 2) return;
+    ctx.save();
+    ctx.lineCap = "round"; ctx.lineJoin = "round";
+    ctx.strokeStyle = color; ctx.lineWidth = width;
+    if (glow) { ctx.shadowColor = color; ctx.shadowBlur = 8; }
+    ctx.beginPath();
+    ctx.moveTo(pts[0].x, pts[0].y);
+    for (var i = 1; i < pts.length; i++) ctx.lineTo(pts[i].x, pts[i].y);
+    ctx.stroke();
+    ctx.restore();
+  }
+  function partialPolyline(pts, frac){
+    var total = 0, i, segLens = [];
+    for (i = 1; i < pts.length; i++) {
+      var d = Math.hypot(pts[i].x - pts[i - 1].x, pts[i].y - pts[i - 1].y);
+      segLens.push(d); total += d;
+    }
+    var target = Math.max(0, Math.min(1, frac)) * total;
+    var out = [pts[0]], acc = 0, head = pts[0];
+    for (i = 1; i < pts.length; i++) {
+      var d2 = segLens[i - 1];
+      if (acc + d2 <= target + 1e-6) { out.push(pts[i]); acc += d2; head = pts[i]; }
+      else {
+        var t = d2 > 0 ? (target - acc) / d2 : 0;
+        head = { x: pts[i - 1].x + (pts[i].x - pts[i - 1].x) * t, y: pts[i - 1].y + (pts[i].y - pts[i - 1].y) * t };
+        out.push(head);
+        break;
+      }
+    }
+    return { points: out, head: head };
+  }
+  function ladderDraw(){
+    var g = ladderGeom();
+    if (!g.W || g.n < 2) return;
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var cv = g.cv;
+    cv.style.width = g.W + "px";
+    cv.style.height = g.H + "px";
+    var pw = Math.round(g.W * dpr), ph = Math.round(g.H * dpr);
+    if (cv.width !== pw) cv.width = pw;
+    if (cv.height !== ph) cv.height = ph;
+    var ctx = cv.getContext("2d");
+    if (!ctx) return;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, g.W, g.H);
+
+    var cs = getComputedStyle(document.documentElement);
+    function v(name, fb){
+      var x = cs.getPropertyValue(name);
+      x = x && x.trim();
+      return x || fb;
+    }
+    var lineCol = v("--ladder-line", "#cfc6ee");
+    var textCol = v("--text", "#1e1b33");
+    var mutedCol = v("--muted", "#67627f");
+
+    var xs = g.xs, i, l;
+    ctx.lineCap = "round"; ctx.lineJoin = "round";
+
+    // vertical lines
+    ctx.strokeStyle = lineCol; ctx.lineWidth = 3;
+    for (i = 0; i < g.n; i++) {
+      ctx.beginPath(); ctx.moveTo(xs[i], g.y0); ctx.lineTo(xs[i], g.yb); ctx.stroke();
+    }
+    // rungs
+    ctx.lineWidth = 3.5;
+    for (l = 0; l < state.ladder.rungs.length; l++) {
+      var row = state.ladder.rungs[l], ry = ladderRowY(g, l + 1);
+      for (var k = 0; k < row.length; k++) {
+        ctx.beginPath();
+        ctx.moveTo(xs[row[k]], ry);
+        ctx.lineTo(xs[row[k] + 1], ry);
+        ctx.stroke();
+      }
+    }
+
+    var paths = ladderPaths();
+    var traced = state.ladder.traced;
+    var activeIdx = ladAnim.active ? ladAnim.idx : -1;
+
+    // traced paths
+    for (i = 0; i < g.n; i++) {
+      if (traced[i]) {
+        drawPolyline(ctx, ladderPx(g, paths[i]), PALETTE[i % PALETTE.length], 4.5, true);
+      }
+    }
+    // active partial path
+    if (activeIdx >= 0 && !traced[activeIdx]) {
+      var col = PALETTE[activeIdx % PALETTE.length];
+      var part = partialPolyline(ladderPx(g, paths[activeIdx]), ladAnim.frac);
+      if (part.points.length > 1) drawPolyline(ctx, part.points, col, 4.5, true);
+      if (part.head) {
+        ctx.save();
+        ctx.shadowColor = col; ctx.shadowBlur = 12;
+        ctx.beginPath(); ctx.arc(part.head.x, part.head.y, 6, 0, Math.PI * 2);
+        ctx.fillStyle = "#ffffff"; ctx.fill();
+        ctx.lineWidth = 3; ctx.strokeStyle = col; ctx.stroke();
+        ctx.restore();
+      }
+    }
+
+    // top labels (participants)
+    ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    var maxChars = g.n >= 7 ? 3 : 4;
+    for (i = 0; i < g.n; i++) {
+      var nm = truncate(state.ladder.names[i] || ("참가자 " + (i + 1)), maxChars);
+      ctx.font = "800 12px -apple-system, 'Apple SD Gothic Neo', 'Noto Sans CJK KR', sans-serif";
+      ctx.fillStyle = textCol;
+      ctx.fillText(nm, xs[i], 14);
+      ctx.beginPath();
+      ctx.arc(xs[i], 32, 5, 0, Math.PI * 2);
+      ctx.fillStyle = PALETTE[i % PALETTE.length];
+      ctx.fill();
+    }
+
+    // bottom labels (results)
+    var endOwner = [];
+    for (i = 0; i < g.n; i++) endOwner[paths[i].end] = i;
+    for (var r = 0; r < g.n; r++) {
+      var res = truncate(state.ladder.results[r] || "결과", maxChars + 1);
+      var owner = endOwner[r];
+      var done = state.ladder.showAll || (owner != null && traced[owner]);
+      ctx.font = "800 12.5px -apple-system, 'Apple SD Gothic Neo', 'Noto Sans CJK KR', sans-serif";
+      var tw = ctx.measureText(res).width;
+      var cx = xs[r], cy = g.yb + 20;
+      if (done && owner != null) {
+        var cc = PALETTE[owner % PALETTE.length];
+        drawRoundRect(ctx, cx - tw / 2 - 9, cy - 11, tw + 18, 22, 11);
+        ctx.fillStyle = hexA(cc, 0.2); ctx.fill();
+        ctx.lineWidth = 1.5; ctx.strokeStyle = cc; ctx.stroke();
+        ctx.fillStyle = textCol;
+      } else {
+        ctx.fillStyle = mutedCol;
+      }
+      ctx.fillText(res, cx, cy + 0.5);
+    }
+  }
+  function markLadderPreset(){
+    var chips = document.querySelectorAll("#ladderPresets [data-lad-preset]");
+    for (var i = 0; i < chips.length; i++) {
+      chips[i].classList.toggle("is-active", chips[i].getAttribute("data-lad-preset") === state.ladder.preset);
+    }
+  }
+  function renderLadderInputs(){
+    var box = $("ladderInputs");
+    var n = state.ladder.names.length;
+    var html = '<div class="pair-head"><span></span><span>참가자 (위)</span><span></span><span>결과 (아래)</span></div>';
+    for (var i = 0; i < n; i++) {
+      html += '<div class="pair-row">' +
+        '<span class="pair-dot" style="background:' + PALETTE[i % PALETTE.length] + '"></span>' +
+        '<input class="pair-name" data-lad-name="' + i + '" value="' + esc(state.ladder.names[i]) + '" maxlength="12" aria-label="참가자 ' + (i + 1) + ' 이름" autocomplete="off">' +
+        '<span class="pair-arrow">→</span>' +
+        '<input class="pair-res" data-lad-res="' + i + '" value="' + esc(state.ladder.results[i]) + '" maxlength="12" aria-label="결과 ' + (i + 1) + '" autocomplete="off">' +
+        '</div>';
+    }
+    box.innerHTML = html;
+    $("ladCountVal").textContent = n + "명";
+    $("ladCountMinus").disabled = n <= MIN_LADDER;
+    $("ladCountPlus").disabled = n >= MAX_LADDER;
+    markLadderPreset();
+  }
+  function renderLadderResults(){
+    var box = $("ladderResults");
+    var n = state.ladder.names.length;
+    var traced = state.ladder.traced || [];
+    var anyStarted = state.ladder.started || ladAnim.active || traced.some(Boolean);
+    if (!anyStarted) { box.hidden = true; box.innerHTML = ""; return; }
+    var rows = ladderFinalRows();
+    var html = '<div class="result-head">🏁 전체 결과</div>';
+    for (var i = 0; i < n; i++) {
+      var done = state.ladder.showAll || !!traced[i];
+      var col = PALETTE[i % PALETTE.length];
+      html += '<div class="result-row' + (done ? '' : ' is-pending') + '" data-lad-row data-done="' + (done ? '1' : '0') + '" data-from="' + esc(rows[i].from) + '" data-to="' + esc(rows[i].to) + '">' +
+        '<span class="result-dot" style="background:' + col + '"></span>' +
+        '<span class="result-name">' + esc(rows[i].from) + '</span>' +
+        '<span class="result-arrow">→</span>' +
+        '<span class="result-val">' + (done ? esc(rows[i].to) : '···') + '</span>' +
+        '</div>';
+    }
+    box.innerHTML = html;
+    box.hidden = false;
+  }
+  function ladderAllDone(){
+    var n = state.ladder.names.length;
+    return state.ladder.showAll && state.ladder.traced.length === n && state.ladder.traced.every(Boolean);
+  }
+  function updateLadderButtons(){
+    var run = $("ladderRun");
+    run.disabled = ladAnim.active;
+    if (ladAnim.active) run.textContent = "▶ 경로 추적 중…";
+    else if (ladderAllDone()) run.textContent = "🔁 다시 추적";
+    else if (state.ladder.traced.some(Boolean)) run.textContent = "▶ 이어서 추적";
+    else run.textContent = "▶ 경로 추적";
+  }
+  function cancelLadderAnim(){
+    if (ladAnim.raf) cancelAnimationFrame(ladAnim.raf);
+    ladAnim.active = false; ladAnim.idx = -1; ladAnim.frac = 0; ladAnim.raf = 0;
+    updateLadderButtons();
+  }
+  function refreshLadderLight(){
+    ladderDraw();
+    renderLadderResults();
+    save();
+  }
+  function ladderRunAnim(){
+    if (ladAnim.active) return;
+    var n = state.ladder.names.length;
+    if (ladderAllDone() || (state.ladder.traced.length === n && state.ladder.traced.every(Boolean))) {
+      state.ladder.traced = new Array(n).fill(false);
+      state.ladder.showAll = false;
+      state.ladder.started = false;
+    }
+    var idx = -1;
+    for (var i = 0; i < n; i++) if (!state.ladder.traced[i]) { idx = i; break; }
+    if (idx < 0) return;
+    ladAnim.active = true;
+    ladAnim.idx = idx;
+    ladAnim.start = performance.now();
+    ladAnim.frac = 0;
+    Sound.step();
+    renderLadderResults();
+    updateLadderButtons();
+    ladAnim.raf = requestAnimationFrame(tickLadder);
+  }
+  function tickLadder(now){
+    if (!ladAnim.active) return;
+    var t = (now - ladAnim.start) / ladAnim.dur;
+    if (t < 0) t = 0;
+    if (t >= 1) {
+      var n = state.ladder.names.length;
+      state.ladder.traced[ladAnim.idx] = true;
+      state.ladder.started = true;
+      ladAnim.frac = 1;
+      ladderDraw();
+      renderLadderResults();
+      save();
+      var next = -1;
+      for (var i = 0; i < n; i++) if (!state.ladder.traced[i]) { next = i; break; }
+      if (next < 0) {
+        ladAnim.active = false; ladAnim.idx = -1; ladAnim.frac = 0;
+        state.ladder.showAll = true;
+        ladderDraw(); renderLadderResults(); updateLadderButtons(); save();
+        Sound.fanfare();
+        showToast("🏁 사다리타기 완성! 전체 결과를 확인하세요");
+        return;
+      }
+      ladAnim.idx = next;
+      ladAnim.start = performance.now() + 70;
+      ladAnim.frac = 0;
+      Sound.step();
+      ladAnim.raf = requestAnimationFrame(tickLadder);
+      return;
+    }
+    ladAnim.frac = t;
+    ladderDraw();
+    ladAnim.raf = requestAnimationFrame(tickLadder);
+  }
+  function ladderNewRungs(){
+    cancelLadderAnim();
+    var n = state.ladder.names.length;
+    state.ladder.rungs = genRungs(n, LADDER_LEVELS);
+    state.ladder.traced = new Array(n).fill(false);
+    state.ladder.showAll = false;
+    state.ladder.started = false;
+    renderLadderResults();
+    ladderDraw();
+    updateLadderButtons();
+    save();
+    Sound.shuffle();
+    showToast("🪜 새 사다리를 뽑았어요!");
+  }
+  function ladderShowAll(){
+    cancelLadderAnim();
+    var n = state.ladder.names.length;
+    state.ladder.traced = new Array(n).fill(true);
+    state.ladder.showAll = true;
+    state.ladder.started = true;
+    ladderDraw(); renderLadderResults(); updateLadderButtons(); save();
+    Sound.pop();
+    showToast("👀 전체 결과를 표시했어요");
+  }
+  function ladderCopy(){
+    var text = ladderText();
+    copyText(text).then(function(ok){
+      showToast(ok ? "📋 사다리 결과를 복사했어요!" : "복사에 실패했어요");
+    });
+  }
+  function setLadderCount(n){
+    n = Math.max(MIN_LADDER, Math.min(MAX_LADDER, n));
+    var cur = state.ladder.names.length;
+    if (n === cur) return;
+    cancelLadderAnim();
+    if (n > cur) {
+      var pat = ladderPresetResults(state.ladder.preset === "custom" ? "prize" : state.ladder.preset, n);
+      for (var i = cur; i < n; i++) {
+        state.ladder.names.push(NAME_POOL[i] || ("참가자 " + (i + 1)));
+        state.ladder.results.push(pat[i] || ("결과 " + (i + 1)));
+      }
+    } else {
+      state.ladder.names = state.ladder.names.slice(0, n);
+      state.ladder.results = state.ladder.results.slice(0, n);
+    }
+    state.ladder.rungs = genRungs(n, LADDER_LEVELS);
+    state.ladder.traced = new Array(n).fill(false);
+    state.ladder.showAll = false;
+    state.ladder.started = false;
+    renderLadderInputs();
+    renderLadderResults();
+    ladderDraw();
+    updateLadderButtons();
+    save();
+    Sound.step();
+  }
+
+  /* ============================================================
+     ROULETTE
+     ============================================================ */
+  var wheelRot = 0;
+  var spin = { active: false, raf: 0, rot0: 0, v0: 0, a: 0, T: 0, start: 0, lastIdx: -1, winner: null };
+  function normAngle(a){ a = a % (Math.PI * 2); if (a < 0) a += Math.PI * 2; return a; }
+  function wheelWinnerIdx(rot){
+    var n = state.roulette.items.length;
+    if (n < 1) return -1;
+    var seg = Math.PI * 2 / n;
+    var a = normAngle(-Math.PI / 2 - rot);
+    return Math.floor(a / seg) % n;
+  }
+  function wheelDraw(){
+    var cv = $("wheelCanvas");
+    var wrap = cv.parentElement;
+    var avail = wrap.clientWidth || 332;
+    var size = Math.max(240, Math.min(340, Math.floor(avail - 8)));
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    cv.style.width = size + "px";
+    cv.style.height = size + "px";
+    var px = Math.round(size * dpr);
+    if (cv.width !== px) { cv.width = px; cv.height = px; }
+    var ctx = cv.getContext("2d");
+    if (!ctx) return;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, size, size);
+
+    var cs = getComputedStyle(document.documentElement);
+    var rimCol = (cs.getPropertyValue("--wheel-rim") || "").trim() || "#ffffff";
+    var hubTxt = (cs.getPropertyValue("--text") || "").trim() || "#1e1b33";
+    var items = state.roulette.items;
+    var n = items.length;
+    var cx = size / 2, cy = size / 2, R = size / 2 - 8;
+    if (!n) return;
+    var seg = Math.PI * 2 / n;
+    for (var i = 0; i < n; i++) {
+      var a0 = wheelRot + i * seg, a1 = a0 + seg;
+      var col = WHEEL_COLORS[i % WHEEL_COLORS.length];
+      ctx.beginPath();
+      ctx.moveTo(cx, cy);
+      ctx.arc(cx, cy, R, a0, a1);
+      ctx.closePath();
+      ctx.fillStyle = col; ctx.fill();
+      ctx.lineWidth = 1.5; ctx.strokeStyle = "rgba(255,255,255,.65)"; ctx.stroke();
+
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.rotate(a0 + seg / 2);
+      ctx.textAlign = "right"; ctx.textBaseline = "middle";
+      var fs = n <= 4 ? 16 : n <= 6 ? 14.5 : n <= 8 ? 13 : n <= 10 ? 11.5 : 10.5;
+      ctx.font = "800 " + fs + "px -apple-system, 'Apple SD Gothic Neo', 'Noto Sans CJK KR', sans-serif";
+      ctx.fillStyle = textOn(col);
+      var label = items[i] || "";
+      var maxLen = n <= 6 ? 8 : n <= 8 ? 7 : 6;
+      if (label.length > maxLen) label = label.slice(0, maxLen - 1) + "…";
+      ctx.fillText(label, R - 13, 0);
+      ctx.restore();
+    }
+    // rim
+    ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2);
+    ctx.lineWidth = 6; ctx.strokeStyle = rimCol; ctx.stroke();
+    ctx.beginPath(); ctx.arc(cx, cy, R + 3, 0, Math.PI * 2);
+    ctx.lineWidth = 1.5; ctx.strokeStyle = "rgba(0,0,0,.1)"; ctx.stroke();
+    // hub
+    ctx.beginPath(); ctx.arc(cx, cy, 21, 0, Math.PI * 2);
+    ctx.fillStyle = rimCol; ctx.fill();
+    ctx.lineWidth = 2; ctx.strokeStyle = "rgba(0,0,0,.12)"; ctx.stroke();
+    ctx.fillStyle = hubTxt;
+    ctx.font = "900 12px -apple-system, 'Apple SD Gothic Neo', sans-serif";
+    ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.fillText("GO", cx, cy + 1);
+  }
+  function markWheelPreset(){
+    var chips = document.querySelectorAll("#roulettePresets [data-roulette-preset]");
+    for (var i = 0; i < chips.length; i++) {
+      chips[i].classList.toggle("is-active", chips[i].getAttribute("data-roulette-preset") === state.roulette.preset);
+    }
+  }
+  function renderWheelHistory(){
+    var box = $("rouletteHistory");
+    var h = state.roulette.history || [];
+    if (!h.length) { box.hidden = true; box.innerHTML = ""; return; }
+    var html = '<div class="history-title">🏆 최근 당첨</div><div class="history-chips">';
+    for (var i = 0; i < h.length; i++) html += '<span class="h-chip">' + esc(h[i]) + '</span>';
+    html += '</div>';
+    box.innerHTML = html;
+    box.hidden = false;
+  }
+  function updateWheelNote(){
+    var note = $("wheelNote");
+    var n = state.roulette.items.length;
+    if (n < MIN_WHEEL) {
+      note.textContent = "항목이 " + n + "개 남았어요 — '제외 항목 되돌리기'로 복원하면 다시 돌릴 수 있어요";
+      note.hidden = false;
+    } else if (state.roulette.excluded.length) {
+      note.textContent = "제외된 항목 " + state.roulette.excluded.length + "개 · 되돌리기로 복원할 수 있어요";
+      note.hidden = false;
+    } else {
+      note.textContent = ""; note.hidden = true;
+    }
+  }
+  function renderWheelItems(){
+    var box = $("wheelItems");
+    var items = state.roulette.items;
+    var html = "";
+    for (var i = 0; i < items.length; i++) {
+      var col = WHEEL_COLORS[i % WHEEL_COLORS.length];
+      html += '<div class="wi-row">' +
+        '<span class="wi-swatch" style="background:' + col + '"></span>' +
+        '<input class="wi-input" data-wi="' + i + '" value="' + esc(items[i]) + '" maxlength="14" aria-label="룰렛 항목 ' + (i + 1) + '" autocomplete="off">' +
+        '<button class="wi-del" type="button" data-wi-del="' + i + '" aria-label="' + esc(items[i]) + ' 삭제"' + (items.length <= MIN_WHEEL || spin.active ? ' disabled' : '') + '>✕</button>' +
+        '</div>';
+    }
+    box.innerHTML = html;
+    $("wheelCount").textContent = items.length + "개";
+    $("addWheelItem").disabled = items.length >= MAX_WHEEL || spin.active;
+    $("restoreExcluded").hidden = !state.roulette.excluded.length;
+    $("spinBtn").disabled = spin.active || items.length < MIN_WHEEL;
+    markWheelPreset();
+    updateWheelNote();
+    renderWheelHistory();
+  }
+  function startSpin(){
+    if (spin.active) return;
+    var items = state.roulette.items;
+    if (items.length < MIN_WHEEL) {
+      showToast(items.length === 1 ? "항목이 1개 남았어요 — '제외 항목 되돌리기'로 복원해 주세요" : "항목을 2개 이상 넣어 주세요");
+      return;
+    }
+    if (state.tab !== "roulette") switchTab("roulette", true);
+    var turns = 5 + randCrypto() * 2.6;
+    var T = 3.9 + randCrypto() * 0.6;
+    var delta = Math.PI * 2 * turns;
+    spin.active = true;
+    spin.winner = null;
+    spin.rot0 = wheelRot;
+    spin.T = T;
+    spin.v0 = 2 * delta / T;
+    spin.a = spin.v0 / T;
+    spin.start = performance.now();
+    spin.lastIdx = wheelWinnerIdx(wheelRot);
+    $("panel-roulette").classList.add("is-spinning");
+    $("spinBtn").disabled = true;
+    $("addWheelItem").disabled = true;
+    var delBtns = document.querySelectorAll("#wheelItems .wi-del");
+    for (var i = 0; i < delBtns.length; i++) delBtns[i].disabled = true;
+    Sound.click();
+    spin.raf = requestAnimationFrame(tickSpin);
+  }
+  function tickSpin(now){
+    if (!spin.active) return;
+    var t = (now - spin.start) / 1000;
+    var done = false;
+    if (t >= spin.T) { t = spin.T; done = true; }
+    if (t < 0) t = 0;
+    wheelRot = spin.rot0 + spin.v0 * t - 0.5 * spin.a * t * t;
+    var omega = spin.v0 - spin.a * t;
+    var idx = wheelWinnerIdx(wheelRot);
+    if (idx !== spin.lastIdx) {
+      spin.lastIdx = idx;
+      Sound.tick(omega);
+    }
+    wheelDraw();
+    if (done) { finishSpin(); return; }
+    spin.raf = requestAnimationFrame(tickSpin);
+  }
+  function finishSpin(){
+    spin.active = false;
+    wheelRot = normAngle(wheelRot);
+    wheelDraw();
+    $("panel-roulette").classList.remove("is-spinning");
+    var idx = wheelWinnerIdx(wheelRot);
+    var items = state.roulette.items;
+    var winner = items[idx] == null ? "" : items[idx];
+    spin.winner = winner;
+    state.roulette.history.unshift(winner);
+    if (state.roulette.history.length > 10) state.roulette.history.length = 10;
+    renderWheelItems();
+    save();
+    Sound.fanfare();
+    openWinnerModal(winner);
+  }
+  function openWinnerModal(winner){
+    $("winnerName").textContent = winner;
+    $("winnerSub").textContent = state.roulette.items.length <= MIN_WHEEL ?
+      "남은 항목 " + state.roulette.items.length + "개 — 제외하면 1개만 남아요" : "룰렛이 고른 항목이에요!";
+    $("modalExcludeSpin").disabled = state.roulette.items.length <= 1;
+    $("winnerModal").hidden = false;
+    document.body.classList.add("modal-open");
+  }
+  function closeWinnerModal(){
+    $("winnerModal").hidden = true;
+    document.body.classList.remove("modal-open");
+  }
+  function applyExcludeWinner(){
+    var winner = spin.winner;
+    if (winner == null) return false;
+    var items = state.roulette.items;
+    if (items.length <= 1) return false;
+    var idx = items.indexOf(winner);
+    if (idx < 0) return false;
+    var removed = items.splice(idx, 1)[0];
+    state.roulette.excluded.push({ item: removed, idx: idx });
+    state.roulette.preset = "custom";
+    spin.winner = null;
+    renderWheelItems();
+    wheelDraw();
+    save();
+    Sound.pop();
+    showToast("🎯 '" + removed + "' 제외! (" + items.length + "개 남음)");
+    return true;
+  }
+  function rouletteText(){
+    var r = state.roulette;
+    var lines = ["🎡 돌림판 룰렛 결과"];
+    lines.push("항목: " + r.items.join(", "));
+    if (r.history.length) lines.push("최근 당첨: " + r.history.join(" / "));
+    return lines.join("\n");
+  }
+
+  /* ============================================================
+     DRAW (제비뽑기)
+     ============================================================ */
+  function drawParse(text){ return String(text || "").split(/[\n,，、;；]+/).map(function(s){ return s.trim().replace(/\s+/g, " "); }).filter(function(s){ return s.length > 0; }); }
+  function updateDrawUi(){
+    var d = state.draw;
+    $("drawTotalVal").textContent = d.total + "장";
+    $("drawWinsVal").textContent = d.wins + "개";
+    $("drawTotalMinus").disabled = d.total <= MIN_CARDS;
+    $("drawTotalPlus").disabled = d.total >= MAX_CARDS;
+    $("drawWinsMinus").disabled = d.wins <= 0;
+    $("drawWinsPlus").disabled = d.wins >= d.total;
+    var flipped = d.flipped;
+    var remaining = d.total - flipped.length;
+    var found = 0;
+    for (var i = 0; i < flipped.length; i++) if (d.deck[flipped[i]]) found++;
+    var txt;
+    if (flipped.length === 0) {
+      txt = "총 " + d.total + "장 · 당첨 " + d.wins + "개 · 꽝 " + (d.total - d.wins) + "개";
+    } else if (remaining === 0) {
+      txt = "모두 뒤집었어요! 🎉 당첨 " + found + "개를 찾았어요";
+    } else if (d.wins === 0) {
+      txt = "전부 꽝이에요! 남은 카드 " + remaining + "장";
+    } else if (found >= d.wins) {
+      txt = "당첨 " + d.wins + "개를 모두 찾았어요! 남은 " + remaining + "장은 전부 꽝이에요";
+    } else {
+      txt = "남은 카드 " + remaining + "장 · 남은 당첨 " + (d.wins - found) + "개";
+    }
+    $("drawStatus").textContent = txt;
+  }
+  function renderDrawGrid(){
+    var grid = $("drawGrid");
+    var d = state.draw;
+    grid.style.gridTemplateColumns = "repeat(" + (d.total <= 4 ? 2 : 3) + ", 1fr)";
+    var html = "";
+    for (var i = 0; i < d.total; i++) {
+      var flipped = d.flipped.indexOf(i) >= 0;
+      var win = !!d.deck[i];
+      html += '<button class="draw-card' + (flipped ? ' is-flipped' : '') + '" type="button" data-card="' + i + '" aria-label="' + (i + 1) + '번 카드' + (flipped ? ' (뒤집힘)' : '') + '" aria-pressed="' + (flipped ? 'true' : 'false') + '"' + (flipped ? ' disabled' : '') + '>' +
+        '<span class="dc-inner">' +
+          '<span class="dc-face dc-back"><span class="dc-q">?</span><span class="dc-num">' + (i + 1) + '</span></span>' +
+          '<span class="dc-face dc-front ' + (win ? 'dc-win' : 'dc-lose') + '"><span class="dc-ico" aria-hidden="true">' + (win ? '🎉' : '💨') + '</span><span class="dc-label">' + (win ? '당첨' : '꽝') + '</span></span>' +
+        '</span></button>';
+    }
+    grid.innerHTML = html;
+    updateDrawUi();
+  }
+  function drawNewDeck(silent){
+    state.draw.deck = genDeck(state.draw.total, state.draw.wins);
+    state.draw.flipped = [];
+    renderDrawGrid();
+    save();
+    if (!silent) {
+      Sound.shuffle();
+      showToast("🔄 카드를 새로 섞었어요!");
+    }
+  }
+  function drawCopy(){
+    var d = state.draw;
+    var lines = ["🎴 제비뽑기 결과 (당첨 " + d.wins + " / 전체 " + d.total + "장)"];
+    for (var i = 0; i < d.total; i++) {
+      var f = d.flipped.indexOf(i) >= 0;
+      lines.push((i + 1) + "번: " + (f ? (d.deck[i] ? "당첨 🎉" : "꽝") : "미공개"));
+    }
+    copyText(lines.join("\n")).then(function(ok){
+      showToast(ok ? "📋 제비뽑기 결과를 복사했어요!" : "복사에 실패했어요");
+    });
+  }
+
+  /* ============================================================
+     TEAMS
+     ============================================================ */
+  function updateTeamUi(){
+    var segs = $("teamCountSeg").querySelectorAll("[data-teams]");
+    for (var i = 0; i < segs.length; i++) {
+      var on = parseInt(segs[i].getAttribute("data-teams"), 10) === state.teams.teamCount;
+      segs[i].classList.toggle("is-active", on);
+      segs[i].setAttribute("aria-pressed", on ? "true" : "false");
+    }
+  }
+  function renderTeamResult(){
+    var box = $("teamResult");
+    var res = state.teams.result;
+    if (!res || !res.teams || !res.teams.length) { box.hidden = true; box.innerHTML = ""; return; }
+    var total = 0;
+    for (var i = 0; i < res.teams.length; i++) total += res.teams[i].length;
+    var html = '<div class="result-head">🏁 ' + total + '명 · ' + res.teams.length + '팀 결과</div><div class="team-result-grid">';
+    for (var t = 0; t < res.teams.length; t++) {
+      var col = TEAM_COLORS[t % TEAM_COLORS.length];
+      html += '<div class="team-card" data-team-card="' + t + '" data-team-size="' + res.teams[t].length + '" style="border-left-color:' + col + '">' +
+        '<div class="team-head"><span class="team-name">' + TEAM_NAMES[t] + '</span><span class="team-size">' + res.teams[t].length + '명</span></div>' +
+        '<div class="team-members">';
+      for (var j = 0; j < res.teams[t].length; j++) html += '<span class="member">' + esc(res.teams[t][j]) + '</span>';
+      html += '</div></div>';
+    }
+    html += '</div>';
+    box.innerHTML = html;
+    box.hidden = false;
+  }
+  function buildTeamText(){
+    var res = state.teams.result;
+    if (!res || !res.teams) return "";
+    var total = 0;
+    for (var i = 0; i < res.teams.length; i++) total += res.teams[i].length;
+    var lines = ["🎲 팀 나누기 결과 (" + total + "명 · " + res.teams.length + "팀)"];
+    for (var t = 0; t < res.teams.length; t++) {
+      lines.push("");
+      lines.push("[" + TEAM_NAMES[t] + " · " + res.teams[t].length + "명]");
+      for (var j = 0; j < res.teams[t].length; j++) lines.push("- " + res.teams[t][j]);
+    }
+    return lines.join("\n");
+  }
+  function shuffleTeams(){
+    var names = drawParse(state.teams.namesText);
+    var t = state.teams.teamCount;
+    if (names.length < 2) { showToast("이름을 2명 이상 입력해 주세요"); return; }
+    if (names.length < t) { showToast("팀 수(" + t + "팀)보다 인원이 적어요"); return; }
+    var shuffled = shuffleArr(names);
+    var teams = [];
+    for (var i = 0; i < t; i++) teams.push([]);
+    for (var j = 0; j < shuffled.length; j++) teams[j % t].push(shuffled[j]);
+    state.teams.result = { teams: teams };
+    renderTeamResult();
+    save();
+    Sound.shuffle();
+    setTimeout(function(){ Sound.fanfare(); }, 140);
+    showToast("🎲 " + names.length + "명을 " + t + "팀으로 나눴어요!");
+  }
+  function teamCopy(){
+    if (!state.teams.result) { showToast("먼저 '팀 나누기'를 눌러 주세요"); return; }
+    copyText(buildTeamText()).then(function(ok){
+      showToast(ok ? "📋 팀 결과를 복사했어요!" : "복사에 실패했어요");
+    });
+  }
+  function updateTeamCountLabel(){
+    $("teamCountLabel").textContent = drawParse(state.teams.namesText).length + "명";
+  }
+
+  /* ============================================================
+     VERSION CHECK
+     ============================================================ */
+  function checkVersion(){
+    if (!window.fetch) return;
+    fetch("version.json", { cache: "no-store" }).then(function(r){
+      if (!r.ok) throw new Error("no version");
+      return r.json();
+    }).then(function(v){
+      if (v && v.build && v.build !== BUILD) $("updateBar").hidden = false;
+    }).catch(function(){ /* offline or file:// */ });
+  }
+
+  /* ============================================================
+     BIND
+     ============================================================ */
+  function bind(){
+    // tabs
+    var tabs = document.querySelectorAll(".tab");
+    for (var i = 0; i < tabs.length; i++) {
+      tabs[i].addEventListener("click", function(){ switchTab(this.getAttribute("data-tab")); });
+    }
+    // theme
+    var tbtns = document.querySelectorAll("[data-theme-btn]");
+    for (var t = 0; t < tbtns.length; t++) {
+      tbtns[t].addEventListener("click", function(){
+        var name = this.getAttribute("data-theme-btn");
+        if (name !== state.theme) Sound.click();
+        applyTheme(name);
+        showToast(name === "day" ? "☀️ 낮 테마" : name === "sunset" ? "🌇 노을 테마" : "🌙 밤 테마");
+      });
+    }
+    // sound
+    $("soundBtn").addEventListener("click", function(){
+      applyMute(!state.muted);
+      if (!state.muted) Sound.click();
+      showToast(state.muted ? "🔇 효과음을 껐어요" : "🔊 효과음을 켰어요");
+    });
+    $("reloadBtn").addEventListener("click", function(){ location.reload(); });
+
+    // ladder
+    $("ladCountMinus").addEventListener("click", function(){ setLadderCount(state.ladder.names.length - 1); });
+    $("ladCountPlus").addEventListener("click", function(){ setLadderCount(state.ladder.names.length + 1); });
+    $("ladderPresets").addEventListener("click", function(e){
+      var btn = e.target.closest ? e.target.closest("[data-lad-preset]") : null;
+      if (!btn) return;
+      var key = btn.getAttribute("data-lad-preset");
+      var n = state.ladder.names.length;
+      cancelLadderAnim();
+      state.ladder.preset = key;
+      state.ladder.results = ladderPresetResults(key, n);
+      state.ladder.traced = new Array(n).fill(false);
+      state.ladder.showAll = false;
+      state.ladder.started = false;
+      renderLadderInputs();
+      renderLadderResults();
+      ladderDraw();
+      updateLadderButtons();
+      save();
+      Sound.click();
+      var labels = { prize: "당첨/꽝", coffee: "커피/통과", order: "순서 1~N", penalty: "벌칙/면제" };
+      showToast("결과를 '" + (labels[key] || key) + "'으로 채웠어요");
+    });
+    $("ladderInputs").addEventListener("input", function(e){
+      var t = e.target;
+      if (!t || !t.getAttribute) return;
+      var ni = t.getAttribute("data-lad-name");
+      var ri = t.getAttribute("data-lad-res");
+      if (ni != null) {
+        state.ladder.names[+ni] = t.value.slice(0, 12);
+        refreshLadderLight();
+      } else if (ri != null) {
+        state.ladder.results[+ri] = t.value.slice(0, 12);
+        state.ladder.preset = "custom";
+        markLadderPreset();
+        refreshLadderLight();
+      }
+    });
+    $("ladderShuffle").addEventListener("click", ladderNewRungs);
+    $("ladderRun").addEventListener("click", ladderRunAnim);
+    $("ladderShowAll").addEventListener("click", ladderShowAll);
+    $("ladderCopy").addEventListener("click", ladderCopy);
+
+    // roulette
+    $("roulettePresets").addEventListener("click", function(e){
+      var btn = e.target.closest ? e.target.closest("[data-roulette-preset]") : null;
+      if (!btn || spin.active) return;
+      var key = btn.getAttribute("data-roulette-preset");
+      var p = WHEEL_PRESETS[key];
+      if (!p) return;
+      state.roulette.preset = key;
+      state.roulette.items = p.items.slice();
+      state.roulette.excluded = [];
+      state.roulette.history = [];
+      wheelRot = 0;
+      renderWheelItems();
+      wheelDraw();
+      save();
+      Sound.click();
+      showToast("'" + p.label + "' 프리셋을 불러왔어요");
+    });
+    $("spinBtn").addEventListener("click", startSpin);
+    $("wheelCanvas").addEventListener("click", function(){
+      if (!spin.active && $("winnerModal").hidden) startSpin();
+    });
+    $("excludeToggle").addEventListener("change", function(){
+      state.roulette.exclude = !!this.checked;
+      save();
+      Sound.click();
+    });
+    $("restoreExcluded").addEventListener("click", function(){
+      if (spin.active) return;
+      while (state.roulette.excluded.length) {
+        var ex = state.roulette.excluded.pop();
+        var pos = Math.max(0, Math.min(state.roulette.items.length, ex.idx));
+        state.roulette.items.splice(pos, 0, ex.item);
+      }
+      state.roulette.preset = "custom";
+      renderWheelItems();
+      wheelDraw();
+      save();
+      Sound.pop();
+      showToast("↩️ 제외한 항목을 되돌렸어요");
+    });
+    $("wheelItems").addEventListener("input", function(e){
+      var t = e.target;
+      if (!t || !t.getAttribute || t.getAttribute("data-wi") == null) return;
+      state.roulette.items[+t.getAttribute("data-wi")] = t.value.slice(0, 14);
+      state.roulette.preset = "custom";
+      markWheelPreset();
+      wheelDraw();
+      save();
+    });
+    $("wheelItems").addEventListener("click", function(e){
+      var b = e.target.closest ? e.target.closest("[data-wi-del]") : null;
+      if (!b || spin.active) return;
+      if (state.roulette.items.length <= MIN_WHEEL) { showToast("항목은 2개 이상 있어야 해요"); return; }
+      var idx = +b.getAttribute("data-wi-del");
+      var item = state.roulette.items.splice(idx, 1)[0];
+      state.roulette.excluded.push({ item: item, idx: idx });
+      state.roulette.preset = "custom";
+      renderWheelItems();
+      wheelDraw();
+      save();
+      Sound.click();
+    });
+    $("addWheelItem").addEventListener("click", function(){
+      if (spin.active || state.roulette.items.length >= MAX_WHEEL) return;
+      state.roulette.items.push("새 항목");
+      state.roulette.preset = "custom";
+      renderWheelItems();
+      wheelDraw();
+      save();
+      Sound.click();
+      var inputs = $("wheelItems").querySelectorAll(".wi-input");
+      if (inputs.length) {
+        var last = inputs[inputs.length - 1];
+        try { last.focus(); last.select(); } catch(e){}
+      }
+    });
+    $("modalClose").addEventListener("click", function(){
+      Sound.click();
+      if (state.roulette.exclude) applyExcludeWinner();
+      closeWinnerModal();
+    });
+    $("modalSpinAgain").addEventListener("click", function(){
+      Sound.click();
+      if (state.roulette.exclude) applyExcludeWinner();
+      closeWinnerModal();
+      if (state.roulette.items.length < MIN_WHEEL) {
+        showToast("항목이 1개 남았어요 — '제외 항목 되돌리기'로 복원해 주세요");
+        return;
+      }
+      startSpin();
+    });
+    $("modalExcludeSpin").addEventListener("click", function(){
+      Sound.click();
+      if (state.roulette.items.length <= 1) { showToast("마지막 남은 항목은 제외할 수 없어요"); return; }
+      var removed = applyExcludeWinner();
+      closeWinnerModal();
+      if (!removed) return;
+      if (state.roulette.items.length < MIN_WHEEL) {
+        showToast("이제 1개 남았어요 — '제외 항목 되돌리기'로 복원하면 다시 돌릴 수 있어요");
+        return;
+      }
+      startSpin();
+    });
+
+    // draw
+    $("drawTotalMinus").addEventListener("click", function(){
+      if (state.draw.total <= MIN_CARDS) return;
+      state.draw.total -= 1;
+      if (state.draw.wins > state.draw.total) state.draw.wins = state.draw.total;
+      drawNewDeck(true); Sound.step();
+    });
+    $("drawTotalPlus").addEventListener("click", function(){
+      if (state.draw.total >= MAX_CARDS) return;
+      state.draw.total += 1;
+      drawNewDeck(true); Sound.step();
+    });
+    $("drawWinsMinus").addEventListener("click", function(){
+      if (state.draw.wins <= 0) return;
+      state.draw.wins -= 1;
+      drawNewDeck(true); Sound.step();
+    });
+    $("drawWinsPlus").addEventListener("click", function(){
+      if (state.draw.wins >= state.draw.total) return;
+      state.draw.wins += 1;
+      drawNewDeck(true); Sound.step();
+    });
+    $("drawGrid").addEventListener("click", function(e){
+      var card = e.target.closest ? e.target.closest("[data-card]") : null;
+      if (!card) return;
+      var idx = +card.getAttribute("data-card");
+      var d = state.draw;
+      if (d.flipped.indexOf(idx) >= 0) return;
+      d.flipped.push(idx);
+      card.classList.add("is-flipped");
+      card.disabled = true;
+      card.setAttribute("aria-pressed", "true");
+      var win = !!d.deck[idx];
+      Sound.flip();
+      if (win) setTimeout(function(){ Sound.fanfare(); }, 330);
+      updateDrawUi();
+      save();
+      var remaining = d.total - d.flipped.length;
+      var found = 0;
+      for (var i = 0; i < d.flipped.length; i++) if (d.deck[d.flipped[i]]) found++;
+      if (remaining === 0) {
+        showToast("🎉 모든 카드를 뒤집었어요!");
+      } else if (d.wins > 0 && found >= d.wins) {
+        showToast("🎉 당첨 카드를 모두 찾았어요!");
+      }
+    });
+    $("drawReset").addEventListener("click", function(){ drawNewDeck(false); });
+    $("drawCopy").addEventListener("click", drawCopy);
+
+    // teams
+    $("teamNames").addEventListener("input", function(){
+      state.teams.namesText = this.value;
+      state.teams.result = null;
+      renderTeamResult();
+      updateTeamCountLabel();
+      save();
+    });
+    $("teamCountSeg").addEventListener("click", function(e){
+      var b = e.target.closest ? e.target.closest("[data-teams]") : null;
+      if (!b) return;
+      var n = parseInt(b.getAttribute("data-teams"), 10);
+      if (n === state.teams.teamCount) return;
+      state.teams.teamCount = n;
+      state.teams.result = null;
+      renderTeamResult();
+      updateTeamUi();
+      save();
+      Sound.click();
+    });
+    $("teamShuffle").addEventListener("click", shuffleTeams);
+    $("teamCopy").addEventListener("click", teamCopy);
+    $("teamSample").addEventListener("click", function(){
+      $("teamNames").value = SAMPLE_TEAM_NAMES;
+      state.teams.namesText = SAMPLE_TEAM_NAMES;
+      state.teams.result = null;
+      renderTeamResult();
+      updateTeamCountLabel();
+      save();
+      Sound.click();
+      showToast("예시 이름 8명을 채웠어요");
+    });
+  }
+
+  /* ============================================================
+     INIT
+     ============================================================ */
+  function init(){
+    state = loadState();
+    document.documentElement.setAttribute("data-theme", state.theme);
+    var tbtns = document.querySelectorAll("[data-theme-btn]");
+    for (var i = 0; i < tbtns.length; i++) {
+      var on = tbtns[i].getAttribute("data-theme-btn") === state.theme;
+      tbtns[i].classList.toggle("is-active", on);
+      tbtns[i].setAttribute("aria-pressed", on ? "true" : "false");
+    }
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute("content", state.theme === "night" ? "#0b0f1e" : state.theme === "sunset" ? "#ffe3cf" : "#efeaff");
+    Sound.setMuted(state.muted);
+    updateSoundBtn();
+
+    $("excludeToggle").checked = !!state.roulette.exclude;
+
+    renderLadderInputs();
+    renderLadderResults();
+    renderWheelItems();
+    renderDrawGrid();
+    $("teamNames").value = state.teams.namesText;
+    updateTeamCountLabel();
+    updateTeamUi();
+    renderTeamResult();
+
+    switchTab(state.tab, true);
+    bind();
+    updateLadderButtons();
+
+    requestAnimationFrame(function(){
+      ladderDraw();
+      wheelDraw();
+    });
+    window.addEventListener("resize", function(){
+      clearTimeout(window.__ppRz);
+      window.__ppRz = setTimeout(function(){ ladderDraw(); wheelDraw(); }, 120);
+    });
+    checkVersion();
+
+    window.__partyPick = {
+      build: BUILD,
+      version: VERSION,
+      state: function(){ return JSON.parse(JSON.stringify(state)); },
+      audio: function(){ return { muted: state.muted, events: Sound.events() }; },
+      clearAudio: function(){ Sound.clearEvents(); },
+      ladder: {
+        paths: function(){ return ladderPaths(); },
+        rows: function(){ return ladderFinalRows(); },
+        rungs: function(){ return state.ladder.rungs.map(function(r){ return r.slice(); }); },
+        animating: function(){ return ladAnim.active; },
+        text: ladderText
+      },
+      roulette: {
+        spinning: function(){ return spin.active; },
+        winnerIdx: function(){ return wheelWinnerIdx(wheelRot); },
+        rot: function(){ return wheelRot; },
+        winner: function(){ return spin.winner; },
+        text: rouletteText
+      },
+      teams: { text: buildTeamText },
+      draw: {
+        flippedCount: function(){ return state.draw.flipped.length; }
+      }
+    };
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+})();
+</script>
+</body>
+</html>
